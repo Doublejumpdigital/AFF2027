@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AFF 2027 campaign dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light;
+  --ink:#202020; --ink-2:#5c5c5c; --ink-3:#8a8a8a;
+  --grey:#e7e7e7; --grey-2:#f4f4f4; --bg:#ffffff;
+  --ly:#8a8a8a;
+  --good:#0aac23; --good-text:#006c10; --warn:#fbb315; --crit:#dc3c3d; --crit-text:#b42324;
+  --font:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1320px;margin:0 auto;padding:0 32px}
+@media (max-width:700px){.wrap{padding:0 18px}}
+
+/* header */
+header.site{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--ink)}
+header.site .wrap{display:flex;align-items:center;gap:32px;height:64px}
+.wordmark{font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:.9;font-size:15px;text-decoration:none;flex:none}
+.wordmark small{display:block;font-size:9.5px;letter-spacing:.1em;font-weight:800;margin-bottom:2px}
+nav.main{display:flex;gap:22px;flex:1;overflow-x:auto;scrollbar-width:none}
+nav.main a{text-decoration:none;text-transform:uppercase;font-weight:700;font-size:13px;letter-spacing:.02em;white-space:nowrap}
+nav.main a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.datastamp{font-size:12px;text-align:right;line-height:1.3;flex:none}
+.datastamp b{display:block;text-transform:uppercase;font-size:12px;letter-spacing:.03em}
+@media (max-width:900px){.datastamp{display:none} header.site .wrap{gap:20px}}
+
+/* marquee */
+.marquee{background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap;font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:.02em}
+.marquee .mq-track{display:inline-flex;align-items:center;padding:11px 0;animation:mq 70s linear infinite}
+.marquee .item{display:inline-flex;align-items:center;gap:18px;padding-right:18px}
+.marquee svg{flex:none}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marquee .mq-track{animation:none}}
+
+/* hero */
+.hero{padding:52px 0 44px;border-bottom:1px solid var(--ink)}
+.hero-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:48px;align-items:end}
+@media (max-width:980px){.hero-grid{grid-template-columns:1fr;gap:28px}}
+.eyebrow{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-block;border:1px solid var(--ink);padding:4px 8px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;line-height:1.2}
+.pill.solid{background:var(--ink);color:#fff}
+.hero h1{font-weight:900;text-transform:uppercase;margin:0;letter-spacing:-.035em;line-height:.86;font-size:clamp(46px,7vw,104px)}
+.hero h1 .big{display:block;font-size:2.15em;letter-spacing:-.05em;line-height:.8}
+.hero .subline{margin-top:22px;font-size:15px;display:flex;flex-wrap:wrap;gap:6px 22px}
+.hero .subline b{font-weight:800}
+.now{background:var(--grey);padding:24px}
+.now .lab{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.now h2{font-weight:900;text-transform:uppercase;font-size:26px;line-height:.95;letter-spacing:-.02em;margin:0 0 10px}
+.now p{margin:0 0 6px;font-size:14px}
+.now .next{border-top:1px solid var(--ink);margin-top:16px;padding-top:14px}
+.now .next h3{margin:0 0 4px;font-size:15px;font-weight:800;text-transform:none;letter-spacing:0}
+
+/* sections */
+.sec{padding:60px 0;border-bottom:1px solid var(--ink)}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 32px;margin-bottom:26px;flex-wrap:wrap}
+.sec-head h2{font-weight:900;text-transform:uppercase;font-size:clamp(34px,4.6vw,60px);line-height:.88;letter-spacing:-.035em;margin:0}
+.sec-sub{max-width:640px;margin:0;color:var(--ink-2);font-size:14px}
+h3{font-weight:800;text-transform:uppercase;font-size:15px;letter-spacing:.02em;margin:0 0 12px}
+.block{margin-top:34px}
+.note{font-size:13px;color:var(--ink-2);margin:8px 0 0}
+.cols{display:grid;grid-template-columns:7fr 5fr;gap:24px;margin-top:24px}
+.cols.even{grid-template-columns:1fr 1fr}
+@media (max-width:980px){.cols,.cols.even{grid-template-columns:1fr}}
+.panel{border:1px solid var(--ink);padding:22px}
+.panel.grey{background:var(--grey);border-color:var(--grey)}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));border-top:1px solid var(--ink);border-left:1px solid var(--ink)}
+.tiles > .tile{border-right:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+@media (max-width:1100px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:620px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{background:#fff;padding:18px 18px 16px;min-width:0}
+.t-label{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.t-val{font-size:clamp(28px,2.7vw,40px);font-weight:800;letter-spacing:-.025em;line-height:1.05;margin:8px 0 6px;white-space:nowrap}
+.t-sub{font-size:13px;color:var(--ink-2)}
+.t-cmp{font-size:12.5px;margin-top:12px;padding-top:10px;border-top:1px solid var(--grey);color:var(--ink-2)}
+.delta{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.delta.pos{color:var(--good-text)}
+.delta.neg{color:var(--crit-text)}
+.delta.neu{color:var(--ink)}
+.delta.na{color:var(--ink-3);font-weight:500}
+
+/* status */
+.status{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:12.5px;white-space:nowrap}
+.status svg{flex:none}
+
+/* meter */
+.meter{position:relative;height:10px;background:var(--grey);margin:12px 0 6px}
+.meter-fill{position:absolute;left:0;top:0;bottom:0;background:var(--ink)}
+.meter-plan{position:absolute;top:-5px;bottom:-5px;width:0;border-left:2px dashed var(--ly)}
+.meter-key{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-2);gap:10px}
+
+/* lists */
+.headline{font-size:22px;font-weight:800;line-height:1.15;letter-spacing:-.01em;margin:0 0 16px}
+ul.plain{margin:0;padding:0;list-style:none}
+ul.plain li{padding:10px 0;border-top:1px solid var(--grey);font-size:14px}
+ul.plain li:first-child{border-top:0;padding-top:0}
+.watch{margin-top:18px;background:var(--grey-2);padding:14px 16px}
+.watch h3{margin-bottom:8px}
+.watch li{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:6px 0}
+.watch li svg{margin-top:2px;flex:none}
+.trk{padding:14px 0;border-top:1px solid var(--grey)}
+.trk:first-of-type{border-top:0;padding-top:0}
+.trk .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.trk b{font-size:14px}
+.trk p{margin:6px 0 0;font-size:13px;color:var(--ink-2)}
+
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--ink);background:#fff}
+table.dt{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+.dt th{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;text-align:right;padding:10px 12px;border-bottom:1px solid var(--ink);white-space:nowrap;font-weight:800;background:#fff;position:sticky;top:0;z-index:1}
+.dt td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--grey);white-space:nowrap;vertical-align:top}
+.dt th:first-child,.dt td:first-child{text-align:left}
+.dt .l{text-align:left}
+.dt td.wrapc{white-space:normal;min-width:260px;color:var(--ink-2)}
+.dt tr.total td{font-weight:800;border-top:1px solid var(--ink);border-bottom:0}
+.dt tr.dim td{color:var(--ink-3)}
+.dt tr.live td{background:var(--grey-2)}
+.dt tr.grp td{background:var(--grey);font-weight:800;text-transform:uppercase;font-size:11px;letter-spacing:.05em}
+.dt td small{display:block;color:var(--ink-3);font-size:11px}
+
+/* charts */
+.chart-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.chart-head h3{margin:0}
+.controls{display:flex;gap:10px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--ink);flex-wrap:wrap}
+.seg button{background:#fff;color:var(--ink);border:0;border-right:1px solid var(--ink);padding:8px 12px;font:700 11.5px/1 var(--font);text-transform:uppercase;letter-spacing:.04em;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--ink);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.chart{position:relative;width:100%;min-height:120px}
+.chart svg{display:block;overflow:visible;touch-action:pan-y}
+.chart .ax{font:500 11px var(--font);fill:#666;font-variant-numeric:tabular-nums}
+.chart .mk{font:800 10.5px var(--font);fill:var(--ink);text-transform:uppercase;letter-spacing:.04em}
+.chart .el{font:800 12px var(--font);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;margin:0 0 6px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.empty-note{font-size:13px;background:var(--grey-2);padding:10px 12px;margin-bottom:10px;display:flex;gap:8px;align-items:flex-start}
+details.tbl{margin-top:10px}
+details.tbl summary{cursor:pointer;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;display:inline-block}
+details.tbl .tw{max-height:320px;overflow:auto;margin-top:8px}
+.multis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--ink);border:1px solid var(--ink)}
+.multis > div{background:#fff;padding:16px 16px 12px;min-width:0}
+.multis h3{font-size:13px;margin-bottom:2px}
+.multis .cmp{font-size:12.5px;color:var(--ink-2);margin-bottom:6px}
+@media (max-width:1000px){.multis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.multis{grid-template-columns:1fr}}
+#tt{position:fixed;z-index:100;pointer-events:none;background:#fff;border:1px solid var(--ink);padding:10px 12px;font-size:12.5px;min-width:190px;max-width:300px;box-shadow:4px 4px 0 rgba(0,0,0,.08);display:none}
+#tt .h{font-weight:800}
+#tt .s{color:var(--ink-2);font-size:11.5px;margin:2px 0 6px}
+#tt .r{display:flex;align-items:center;gap:14px;justify-content:space-between;font-variant-numeric:tabular-nums;margin-top:3px}
+#tt .r span:first-child{display:inline-flex;align-items:center;gap:6px}
+#tt .r b{font-weight:800}
+
+/* timeline */
+.track-wrap{overflow-x:auto;padding-bottom:6px}
+.track{position:relative;min-width:980px;height:184px}
+.win{position:absolute;top:0;height:24px;background:repeating-linear-gradient(135deg,#e7e7e7 0 5px,#fff 5px 9px);border:1px solid var(--ink);font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:5px 6px;white-space:nowrap;overflow:hidden}
+.phs{position:absolute;top:34px;left:0;right:0;height:96px}
+.ph{position:absolute;top:0;bottom:0;border:1px solid var(--ink);margin-left:-1px;padding:8px;overflow:hidden;background:#fff}
+.ph.done{background:var(--grey);color:var(--ink-2)}
+.ph.live{background:var(--ink);color:#fff}
+.ph b{display:block;font-size:22px;font-weight:900;line-height:1}
+.ph span{display:block;font-size:11px;font-weight:800;text-transform:uppercase;line-height:1.12;margin-top:4px}
+.ph em{display:block;font-style:normal;font-size:11px;margin-top:4px;opacity:.85}
+.today-mk{position:absolute;top:0;height:34px;width:0;border-left:2px solid var(--ink)}
+.today-mk span{position:absolute;top:0;left:-2px;background:var(--ink);color:#fff;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:5px 6px;white-space:nowrap;line-height:1.2}
+.ph .prog{position:absolute;left:0;bottom:0;height:5px;background:#fff}
+.ph .prog::after{content:"";position:absolute;right:-1px;top:-3px;width:2px;height:8px;background:#fff}
+.kd-mk{position:absolute;top:132px;width:0;height:8px;border-left:1px solid var(--ink)}
+.kd-mk i{position:absolute;top:9px;left:0;transform:translateX(-50%);font-style:normal;font-size:10px;font-weight:800}
+.mo{position:absolute;top:162px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;border-left:1px solid var(--ink-3);padding-left:5px;height:18px;line-height:18px}
+.kds{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:1px;background:var(--ink);border:1px solid var(--ink);margin-top:18px}
+@media (max-width:1000px){.kds{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:560px){.kds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kd{background:#fff;padding:12px}
+.kd.past{background:var(--grey-2);color:var(--ink-3)}
+.kd .n{font-size:10px;font-weight:800}
+.kd .d{font-weight:900;font-size:18px;text-transform:uppercase;line-height:1;margin:4px 0}
+.kd .t{font-size:13px;font-weight:700}
+.kd .r{font-size:11.5px;color:var(--ink-2);margin-top:4px}
+.nx{display:grid;grid-template-columns:124px 1fr auto;gap:18px;padding:14px 0;border-bottom:1px solid var(--grey);align-items:start}
+.nx:first-child{border-top:1px solid var(--ink)}
+.nx .d{font-weight:900;text-transform:uppercase;font-size:22px;line-height:.95;letter-spacing:-.01em}
+.nx .d small{display:block;font-size:11px;font-weight:700;letter-spacing:.04em;margin-top:5px;color:var(--ink-2)}
+.nx h4{margin:0 0 4px;font-size:15px;font-weight:800}
+.nx p{margin:0;font-size:13.5px;color:var(--ink-2)}
+@media (max-width:640px){.nx{grid-template-columns:70px 1fr}.nx .st{grid-column:2}}
+.rw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--ink);border:1px solid var(--ink)}
+@media (max-width:900px){.rw{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.rw{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rw > div{background:#fff;padding:14px}
+.rw .day{font-weight:900;text-transform:uppercase;font-size:18px;line-height:1}
+.rw .day small{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;margin-top:4px;color:var(--ink-2)}
+.rw .show{margin-top:12px;font-size:13px;line-height:1.3}
+.rw .show b{display:block;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+
+/* footer */
+footer.site{background:var(--ink);color:#fff;padding:52px 0 60px}
+footer.site h2{font-weight:900;text-transform:uppercase;font-size:clamp(30px,4vw,48px);line-height:.9;letter-spacing:-.03em;margin:0 0 24px}
+.notes{columns:2 380px;column-gap:48px;font-size:13.5px;color:#d8d8d8}
+.notes p{margin:0 0 12px;break-inside:avoid}
+.notes b{color:#fff}
+.foot-mark{margin-top:36px;font-weight:900;text-transform:uppercase;font-size:clamp(28px,6vw,72px);line-height:.85;letter-spacing:-.04em}
+#err{display:none;padding:40px;font-weight:700}
+#loading{padding:40px;font-weight:700}
+button.refresh{flex:none;background:var(--ink);color:#fff;border:1px solid var(--ink);padding:10px 14px;font:800 12px/1 var(--font);text-transform:uppercase;letter-spacing:.04em;cursor:pointer;white-space:nowrap}
+button.refresh:hover{background:#fff;color:var(--ink)}
+button.refresh:disabled,button.refresh:disabled:hover{background:var(--grey);border-color:var(--grey);color:var(--ink-2);cursor:default}
+button.refresh:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#rmsg{position:fixed;top:76px;right:16px;z-index:60;max-width:340px;background:#fff;border:1px solid var(--ink);padding:12px 14px;font-size:13px;box-shadow:4px 4px 0 rgba(0,0,0,.08);display:none}
+#rmsg b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="wordmark" href="#top"><small>PayPal</small>Australian<br>Fashion Festival</a>
+    <nav class="main" aria-label="Sections">
+      <a href="#overview">Overview</a>
+      <a href="#budget">Budget</a>
+      <a href="#meta">Meta</a>
+      <a href="#google">Google</a>
+      <a href="#yoy">Year on year</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#notes">Notes</a>
+    </nav>
+    <div class="datastamp" id="stamp"></div>
+    <button class="refresh" id="refresh-btn" type="button" disabled>Refresh data</button>
+  </div>
+</header>
+<div class="marquee" aria-hidden="true"><div class="mq-track" id="marquee"></div></div>
+
+<main id="top">
+  <div id="loading">Loading the latest numbers&hellip;</div>
+  <div id="err">The numbers didn&rsquo;t load. Reload the page to try again.</div>
+
+  <section class="hero"><div class="wrap"><div class="hero-grid">
+    <div>
+      <div class="eyebrow"><span class="pill solid">2027 campaign</span><span id="hero-eyebrow"></span></div>
+      <h1 id="hero-h1"></h1>
+      <div class="subline" id="hero-sub"></div>
+    </div>
+    <div class="now" id="hero-now"></div>
+  </div></div></section>
+
+  <section class="sec" id="overview"><div class="wrap">
+    <div class="sec-head"><h2>Overview</h2><p class="sec-sub" id="ov-sub"></p></div>
+    <div class="tiles" id="ov-tiles" style="--n:6"></div>
+  </div></section>
+
+  <section class="sec" id="budget"><div class="wrap">
+    <div class="sec-head"><h2>Budget</h2><p class="sec-sub">Meta spend on the AFF 2027 campaigns against the $43,000 ticketing plan. AFBE ($750) is tracked on its own below. The Google Grant isn't a budget: it's grant money capped at US$329 a day.</p></div>
+    <div class="tiles" id="bud-tiles" style="--n:5"></div>
+    <div class="block">
+      <div class="chart-head">
+        <h3>Cumulative Meta spend against plan</h3>
+        <div class="controls"><div class="seg" data-seg="budgetRange"><button data-v="season" class="on">Whole season</button><button data-v="near">To date + 4 weeks</button></div></div>
+      </div>
+      <div class="chart" id="ch-budget"></div>
+      <details class="tbl"><summary>Table view</summary><div id="ch-budget-tbl"></div></details>
+    </div>
+    <div class="block">
+      <h3>Plan phases</h3>
+      <div class="tw" id="phase-table"></div>
+      <p class="note" id="phase-note"></p>
+    </div>
+    <div class="cols even">
+      <div class="panel" id="afbe"></div>
+      <div class="panel" id="grant"></div>
+    </div>
+  </div></section>
+
+  <section class="sec" id="meta"><div class="wrap">
+    <div class="sec-head"><h2>Meta</h2><p class="sec-sub">The AFF 2027 ticketing campaigns. The profile visits campaign isn't included. Purchases are Ticketmaster orders on the default 7-day click, 1-day view window.</p></div>
+    <h3>Campaigns</h3>
+    <div class="tw" id="meta-camps"></div>
+    <div class="block">
+      <h3>Lead gen ad sets</h3>
+      <div class="tw" id="meta-adsets"></div>
+      <p class="note" id="adset-note"></p>
+    </div>
+    <div class="block">
+      <div class="chart-head">
+        <h3 id="meta-daily-title">Daily</h3>
+        <div class="controls">
+          <div class="seg" data-seg="metaMetric"><button data-v="spend" class="on">Spend</button><button data-v="impr">Impressions</button><button data-v="link">Link clicks</button><button data-v="leads">Leads</button><button data-v="purch">Orders</button><button data-v="value">Value</button></div>
+          <div class="seg" data-seg="metaRange"><button data-v="todate" class="on">To date</button><button data-v="season">Whole season</button></div>
+        </div>
+      </div>
+      <div id="meta-daily-note"></div>
+      <div class="chart" id="ch-meta"></div>
+      <details class="tbl"><summary>Table view</summary><div id="ch-meta-tbl"></div></details>
+    </div>
+  </div></section>
+
+  <section class="sec" id="google"><div class="wrap">
+    <div class="sec-head"><h2>Google</h2><p class="sec-sub">Ad Grants account, PAFF_ campaigns only. The account reports in US dollars on Perth time. Dollar figures here are converted to AUD at the fixed rate in the notes.</p></div>
+    <h3>PAFF campaigns</h3>
+    <div class="tw" id="g-camps"></div>
+    <p class="note" id="g-note"></p>
+    <div class="block">
+      <div class="chart-head">
+        <h3>Daily</h3>
+        <div class="controls">
+          <div class="seg" data-seg="gMetric"><button data-v="cost" class="on">Spend</button><button data-v="impr">Impressions</button><button data-v="clicks">Clicks</button><button data-v="btc">Buy Ticket clicks</button><button data-v="purch">Purchases</button></div>
+          <div class="seg" data-seg="gRange"><button data-v="todate" class="on">To date</button><button data-v="season">Whole season</button></div>
+        </div>
+      </div>
+      <div id="g-daily-note"></div>
+      <div class="chart" id="ch-google"></div>
+      <details class="tbl"><summary>Table view</summary><div id="ch-google-tbl"></div></details>
+    </div>
+    <div class="block">
+      <h3>Last season's Grant campaigns (01/12/2025 to 28/02/2026)</h3>
+      <div class="tw" id="g-ly"></div>
+      <p class="note">Last season counted Buy Ticket clicks (clicks out to Ticketmaster), not sales. Impression share sat around 10% on most campaigns, which is the Grant's bid cap at work.</p>
+    </div>
+  </div></section>
+
+  <section class="sec" id="yoy"><div class="wrap">
+    <div class="sec-head"><h2>Year on year</h2><p class="sec-sub" id="yoy-sub"></p></div>
+    <div class="legend" id="yoy-legend"></div>
+    <div class="multis" id="multis"></div>
+    <div class="block">
+      <h3>Season to date against last season</h3>
+      <div class="tw" id="kpi-table"></div>
+    </div>
+    <div class="block">
+      <h3>ROAS by phase</h3>
+      <div class="tw" id="roas-table"></div>
+      <p class="note">Last season's ROAS by window is as quoted in the plan deck. This season's is Meta purchase value over Meta spend for the phase dates.</p>
+    </div>
+  </div></section>
+
+  <section class="sec" id="timeline"><div class="wrap">
+    <div class="sec-head"><h2>Timeline</h2><p class="sec-sub">The plan's seven phases from 1 Dec to 6 Mar, with the content plan's go-live dates.</p></div>
+    <div class="track-wrap"><div class="track" id="track"></div></div>
+    <div class="kds" id="kds"></div>
+    <div class="block">
+      <h3>Premium runway week</h3>
+      <div class="rw" id="runways"></div>
+    </div>
+  </div></section>
+</main>
+
+<footer class="site" id="notes"><div class="wrap">
+  <h2>Notes and definitions</h2>
+  <div class="notes" id="notes-body"></div>
+  <div class="foot-mark">Australian<br>Fashion Festival</div>
+</div></footer>
+
+<div id="tt" role="status" aria-live="polite"></div>
+<div id="rmsg" role="status" aria-live="polite"></div>
+
+<script>
+window.AFF_STATIC = {"config":{"runwayStartTY":"2027-03-01","runwayEndTY":"2027-03-06","runwayStartLY":"2026-02-23","runwayEndLY":"2026-02-28","festivalOpenTY":"2027-02-19","onSaleTY":"2026-12-10","onSaleLY":"2025-11-20","seasonStartTY":"2026-12-01","seasonEndTY":"2027-03-06","seasonStartLY":"2025-11-01","fxAudUsd":0.6578,"fxSource":"RBA, 07/12/2026","metaTicketingBudget":43000,"afbeMetaBudget":750,"grantMonthlyCapUSD":10000,"grantDailyCapUSD":329},"plan":{"segments":[{"from":"2026-12-01","to":"2026-12-09","perDay":100},{"from":"2026-12-10","to":"2026-12-10","perDay":600},{"from":"2026-12-11","to":"2026-12-11","perDay":450},{"from":"2026-12-12","to":"2026-12-12","perDay":400},{"from":"2026-12-13","to":"2026-12-13","perDay":350},{"from":"2026-12-14","to":"2026-12-20","perDay":150},{"from":"2026-12-21","to":"2026-12-27","perDay":50},{"from":"2026-12-28","to":"2027-01-03","perDay":100},{"from":"2027-01-04","to":"2027-01-07","perDay":300},{"from":"2027-01-08","to":"2027-01-13","perDay":450},{"from":"2027-01-14","to":"2027-01-31","perDay":300},{"from":"2027-02-01","to":"2027-02-06","perDay":550},{"from":"2027-02-07","to":"2027-02-12","perDay":800},{"from":"2027-02-13","to":"2027-02-18","perDay":900},{"from":"2027-02-19","to":"2027-02-24","perDay":940},{"from":"2027-02-25","to":"2027-02-26","perDay":1100},{"from":"2027-02-27","to":"2027-03-01","perDay":1150},{"from":"2027-03-02","to":"2027-03-02","perDay":1000},{"from":"2027-03-03","to":"2027-03-03","perDay":900},{"from":"2027-03-04","to":"2027-03-04","perDay":700},{"from":"2027-03-05","to":"2027-03-05","perDay":450},{"from":"2027-03-06","to":"2027-03-06","perDay":240},{"from":"2026-12-10","to":"2027-03-01","perDay":10,"label":"Always-on lead gen"}],"phases":[{"n":"1","name":"First-access lead gen","from":"2026-12-01","to":"2026-12-09","total":900,"perDay":"$100","lyLabel":"Launch fortnight","lyRoas":5.9,"what":"Sign-ups for 48-hour early access; database retargeted 8 to 9 Dec."},{"n":"2","name":"On-sale launch","from":"2026-12-10","to":"2026-12-20","total":2850,"perDay":"$150 to $600","lyLabel":"Launch fortnight","lyRoas":5.9,"what":"Public on-sale 9am 10 Dec, early bird pricing, hero film. AFBE starts."},{"n":"3","name":"Christmas and New Year hold","from":"2026-12-21","to":"2027-01-03","total":1050,"perDay":"$50 to $100","lyLabel":"Holidays","lyRoas":4.5,"what":"Retargeting only over Christmas, small New Year pulse."},{"n":"4","name":"Back to work, early bird countdown","from":"2027-01-04","to":"2027-01-13","total":3900,"perDay":"$300 to $450","lyLabel":"New Year to mid-Jan","lyRoas":6.8,"what":"Corporate push, urgency before early bird ends 13 Jan, interstate 'book the flight'."},{"n":"5","name":"Australian Open window","from":"2027-01-14","to":"2027-01-31","total":5400,"perDay":"$300","lyLabel":"Late Jan (Aus Open)","lyRoas":4.3,"what":"Standard pricing, Fashion Talks and Independent Program on sale, 'Act' cutdowns."},{"n":"6","name":"February conversion push","from":"2027-02-01","to":"2027-02-18","total":13500,"perDay":"$550 to $925","lyLabel":"February run-in","lyRoas":2.3,"what":"Buy-tickets-now, Valentine's offer 12 to 14 Feb, students, retargeting."},{"n":"7","name":"Festival and runway week","from":"2027-02-19","to":"2027-03-06","total":14580,"perDay":"$230 to $1,150","lyLabel":"Festival fortnight","lyRoas":1.8,"what":"UGC and live content, last-minute singles, peak 27 Feb to 1 Mar."},{"n":"LG","name":"Always-on lead gen","from":"2026-12-10","to":"2027-03-01","total":820,"perDay":"$10","lyLabel":null,"lyRoas":null,"what":"Lead gen keeps running at a low daily rate after the first burst."}]},"metaLY":{"daily":[["2025-11-14",48.14,3286,15,13,12,0,0],["2025-11-15",75.79,4553,50,28,25,0,0],["2025-11-16",104.07,6545,305,161,161,0,0],["2025-11-17",123.76,8396,307,150,141,0,0],["2025-11-18",0,0,0,0,0,11,2234.49],["2025-11-19",0,0,0,0,0,4,1284.94],["2025-11-20",328.72,17277,574,296,248,25,3936.26],["2025-11-21",209.14,10407,351,177,176,4,592.49],["2025-11-22",309.74,14552,346,187,151,6,1613.63],["2025-11-23",314.02,13351,359,205,182,4,874.96],["2025-11-24",296.11,14584,298,130,122,8,1547.79],["2025-11-25",125.67,6162,145,67,56,1,298],["2025-11-26",17.36,867,35,15,15,0,0],["2025-11-27",80.57,4689,85,11,6,2,621],["2025-11-28",128.79,6273,112,9,6,0,0],["2025-11-29",136.01,5007,114,16,8,0,0],["2025-11-30",16.01,1046,31,20,15,0,0],["2025-12-01",17.47,876,24,9,12,1,358],["2025-12-02",15.71,1094,20,9,8,1,318],["2025-12-03",14.32,1081,34,10,7,0,0],["2025-12-04",15.74,1119,44,14,11,0,0],["2025-12-05",12.35,1056,19,7,4,1,298],["2025-12-06",12.83,1249,45,24,19,0,0],["2025-12-07",16.81,1600,55,33,26,0,0],["2025-12-08",16.65,1591,41,20,14,0,0],["2025-12-09",15.14,1396,39,17,9,0,0],["2025-12-10",30.66,2567,72,40,37,1,138],["2025-12-11",48.17,3719,98,46,38,1,138],["2025-12-12",50.75,3539,120,54,42,4,619],["2025-12-13",47.84,3978,123,52,48,2,138],["2025-12-14",51.85,3737,114,54,56,1,178],["2025-12-15",62.55,5882,153,69,52,2,397],["2025-12-16",84.44,7108,180,87,71,1,358],["2025-12-17",84.35,6778,163,77,63,0,0],["2025-12-18",84.25,7022,153,57,56,3,854],["2025-12-19",83.87,6212,143,65,54,0,0],["2025-12-20",85.44,5809,140,62,61,2,342.54],["2025-12-21",89.11,6526,149,67,47,2,345],["2025-12-22",84.88,6217,141,70,58,4,679],["2025-12-23",82.51,6509,173,86,70,0,0],["2025-12-24",80.13,7579,201,105,86,3,642],["2025-12-25",83.11,7618,189,96,80,1,149],["2025-12-26",87.03,6928,249,118,99,3,605],["2025-12-27",87.27,6595,221,104,100,1,25],["2025-12-28",88.36,5925,186,95,87,1,477],["2025-12-29",86.27,7068,223,106,87,1,218],["2025-12-30",83.63,7056,216,105,92,6,1446],["2025-12-31",78.7,6758,202,100,84,3,672],["2026-01-01",83.42,7927,261,106,104,3,674],["2026-01-02",86.59,9758,269,127,111,3,685],["2026-01-03",85.58,9447,308,169,159,11,2409.88],["2026-01-04",66.28,6430,204,109,92,3,634],["2026-01-05",141.19,15641,425,225,221,3,704],["2026-01-06",151.84,16764,481,256,300,4,272],["2026-01-07",148.44,14546,396,188,161,7,1165],["2026-01-08",149.81,14700,420,227,206,5,892],["2026-01-09",156.4,16078,370,189,157,12,1844.54],["2026-01-10",147.52,14844,478,209,177,1,179],["2026-01-11",139.79,13829,456,218,198,6,632],["2026-01-12",184.52,18832,511,266,230,5,1070],["2026-01-13",178.35,16617,421,227,208,7,2423],["2026-01-14",193.99,15129,398,205,175,4,530],["2026-01-15",254.5,18993,470,251,224,8,1087],["2026-01-16",236.33,17897,447,242,206,7,2408.9],["2026-01-17",234.79,17499,434,225,183,1,138],["2026-01-18",268.43,18535,554,319,285,7,1426.08],["2026-01-19",341.36,24405,622,310,286,4,2648],["2026-01-20",343.68,24586,614,327,283,2,616],["2026-01-21",353.4,23848,542,307,269,6,999],["2026-01-22",354.15,22686,597,354,229,9,1146.32],["2026-01-23",287.43,17419,612,372,253,8,586],["2026-01-24",295.56,19177,566,312,229,6,691],["2026-01-25",339.42,23532,763,411,302,3,145.66],["2026-01-26",360.65,25668,852,515,370,1,218],["2026-01-27",503.44,36517,879,515,411,7,1384],["2026-01-28",520.91,36179,891,516,383,15,2863.06],["2026-01-29",658.57,33623,1127,713,175,31,5231.96],["2026-01-30",421.28,23534,593,387,66,12,2253.29],["2026-01-31",362.14,23172,609,367,138,17,3190.87],["2026-02-01",519.86,37986,952,552,443,8,1659.65],["2026-02-02",746.2,52291,1203,668,605,20,4326.31],["2026-02-03",722.61,48219,1063,604,517,20,2998.32],["2026-02-04",720.36,46541,958,539,435,7,2079.14],["2026-02-05",728.72,42586,970,520,392,6,1506],["2026-02-06",726.75,42212,1023,566,463,13,2117.99],["2026-02-07",790.8,46052,1180,723,551,12,1753],["2026-02-08",866.85,49315,1244,757,586,16,3040.31],["2026-02-09",977.25,56868,1318,760,625,14,2009],["2026-02-10",1061.19,64979,1432,906,716,17,2546.99],["2026-02-11",1741.85,98994,1929,1171,896,35,4061.2],["2026-02-12",1830.22,107456,2073,1083,777,18,2875.36],["2026-02-13",1972.29,113963,2340,1174,808,23,2676.8],["2026-02-14",1978.65,119923,2543,1196,832,11,1054.76],["2026-02-15",2252.82,153286,2995,1492,1079,16,1917.64],["2026-02-16",2305.98,149473,2372,1479,1048,34,4591.29],["2026-02-17",2536.1,156578,2390,1483,1018,43,2671.03],["2026-02-18",2674.87,160886,2507,1562,1126,44,6580.06],["2026-02-19",3052.39,174702,2604,1592,1166,26,4431.22],["2026-02-20",2789.65,162842,2476,1579,1107,31,3834.3],["2026-02-21",2015.37,118270,2028,1324,947,17,2177.53],["2026-02-22",2210.84,140897,2292,1458,969,64,3366.47],["2026-02-23",1072.55,63575,1092,610,395,46,4476.48],["2026-02-24",1006.32,63395,1101,614,322,76,3202.14],["2026-02-25",1097.9,71295,1104,628,311,44,2724.88],["2026-02-26",486.12,31999,520,270,157,57,3198.95],["2026-02-27",654.57,47256,768,418,268,42,2272.33],["2026-02-28",289.65,21388,382,194,132,32,308.96]],"total":{"spend":51974.58,"impressions":3300226,"reach":368357,"frequency":8.96,"clicks":68486,"linkClicks":38429,"lpv":28384,"purchases":1120,"value":144003.77}},"googleLY":{"daily":[["2025-11-21",7.75,25,5,0],["2025-11-22",0.27,13,1,0],["2025-11-23",5.46,17,3,0],["2025-11-24",17.85,74,10,4],["2025-11-25",14.54,45,13,2.61],["2025-11-26",6.32,60,11,0],["2025-11-27",7.72,43,9,0],["2025-11-28",16.85,50,10,2],["2025-11-29",5.45,22,3,0],["2025-11-30",4.77,23,8,3],["2025-12-01",27.85,90,17,10],["2025-12-02",12.17,70,16,1],["2025-12-03",7.72,36,8,5.32],["2025-12-04",40.6,65,18,26],["2025-12-05",8.14,47,8,3],["2025-12-06",5.69,25,4,0],["2025-12-07",46.84,48,11,2],["2025-12-08",48.65,82,16,6.89],["2025-12-09",79.42,88,24,5],["2025-12-10",91.55,83,21,3],["2025-12-11",74.39,85,14,2],["2025-12-12",35.65,66,16,10.81],["2025-12-13",14.57,42,7,1],["2025-12-14",36.47,35,9,2],["2025-12-15",76.68,75,18,4],["2025-12-16",115.65,102,19,3],["2025-12-17",29.36,89,15,3.38],["2025-12-18",24.95,71,15,11],["2025-12-19",16.1,46,11,5],["2025-12-20",8.97,23,3,0],["2025-12-21",14.41,32,5,0.99],["2025-12-22",25.73,48,11,4],["2025-12-23",45.25,44,11,2.5],["2025-12-24",29.16,30,10,2],["2025-12-25",0.21,14,2,0],["2025-12-26",28.34,34,10,2],["2025-12-27",0.75,9,2,0],["2025-12-28",13.15,28,6,3],["2025-12-29",36.67,41,13,1],["2025-12-30",23.76,40,7,2],["2025-12-31",7.46,25,6,3],["2026-01-01",19.81,36,6,0],["2026-01-02",15.92,31,7,2.45],["2026-01-03",15.59,50,8,7],["2026-01-04",33.82,48,12,6.91],["2026-01-05",34.41,107,25,4.04],["2026-01-06",80.72,141,31,10],["2026-01-07",64.7,138,35,8],["2026-01-08",68.4,177,36,17.62],["2026-01-09",38.81,111,26,18.2],["2026-01-10",15,26,7,1],["2026-01-11",27.72,58,14,17.69],["2026-01-12",140.84,155,41,10],["2026-01-13",68.42,162,44,22.29],["2026-01-14",137.23,256,66,12],["2026-01-15",136.1,219,54,13],["2026-01-16",45.51,95,19,5],["2026-01-17",36.28,68,15,2.02],["2026-01-18",9.03,48,10,10.5],["2026-01-19",120.84,225,55,5.38],["2026-01-20",53.72,168,33,16.78],["2026-01-21",59.88,229,49,6.5],["2026-01-22",89.16,226,50,24.1],["2026-01-23",43.87,112,21,3],["2026-01-24",44.11,81,20,0],["2026-01-25",20.94,55,13,5],["2026-01-26",78.5,136,39,13.82],["2026-01-27",75.58,232,49,12],["2026-01-28",109.72,278,70,30.45],["2026-01-29",112.03,304,64,32.01],["2026-01-30",91.57,201,61,22.94],["2026-01-31",38.55,94,25,16.94],["2026-02-01",54.43,106,32,11.01],["2026-02-02",121.52,370,87,24.3],["2026-02-03",118.35,354,87,26.11],["2026-02-04",105.85,273,65,17.04],["2026-02-05",115.19,343,85,27.44],["2026-02-06",97.84,273,64,15.94],["2026-02-07",29.86,131,35,42.75],["2026-02-08",33.96,125,31,31.49],["2026-02-09",91.17,348,77,31.3],["2026-02-10",107.18,314,66,18],["2026-02-11",156.45,383,99,38.04],["2026-02-12",127.85,343,90,30.16],["2026-02-13",173.09,347,85,50.56],["2026-02-14",42.4,137,34,17],["2026-02-15",59.17,176,44,38.01],["2026-02-16",135.55,499,130,64.06],["2026-02-17",178.37,495,113,41.66],["2026-02-18",132.68,450,121,57.08],["2026-02-19",127.75,379,88,63.31],["2026-02-20",147.74,428,95,21.67],["2026-02-21",91.08,258,53,11],["2026-02-22",102.19,292,74,34.63],["2026-02-23",329,703,200,61.46],["2026-02-24",295.31,950,237,69.94],["2026-02-25",220.42,788,194,45.37],["2026-02-26",185.78,753,167,43.76],["2026-02-27",132.11,622,132,30],["2026-02-28",69.26,327,62,16.03]],"campaigns":[{"name":"2026_Competitor Terms","costUSD":2587.15,"impressions":4939,"clicks":1101,"impressionShare":0.128},{"name":"2026_Brand Terms","costUSD":1675.58,"impressions":7219,"clicks":2109,"impressionShare":0.0999},{"name":"2026_Top Funnel Terms","costUSD":997.64,"impressions":1837,"clicks":358,"impressionShare":0.0999},{"name":"2026_Mid Funnel Terms","costUSD":943.4,"impressions":1867,"clicks":319,"impressionShare":0.0999},{"name":"2026_Non Branded","costUSD":330.84,"impressions":985,"clicks":118,"impressionShare":0.0999}]},"timeline":{"keyDates":[{"date":"2026-12-01","label":"Lead gen starts"},{"date":"2026-12-08","label":"Early access"},{"date":"2026-12-10","label":"Public on-sale, 9am"},{"date":"2027-01-13","label":"Early bird ends"},{"date":"2027-01-14","label":"Standard pricing"},{"date":"2027-02-12","label":"Valentine's offer"},{"date":"2027-02-19","label":"Festival opens"},{"date":"2027-03-01","label":"Runway week"}],"windows":[{"from":"2027-01-11","to":"2027-01-31","label":"Australian Open"},{"from":"2027-02-19","to":"2027-03-06","label":"Festival"}],"next":[]},"runways":[{"date":"2027-03-01","time":"6:45pm","name":"Resort Runway"},{"date":"2027-03-01","time":"8:30pm","name":"Melbourne Noir Runway x Melbourne. Every Bit Different"},{"date":"2027-03-02","time":"7:00pm","name":"National Designer Award"},{"date":"2027-03-02","time":"8:30pm","name":"National Graduate Showcase"},{"date":"2027-03-03","time":"7:00pm","name":"Ignite Runway"},{"date":"2027-03-03","time":"8:30pm","name":"Modern Glamour Runway"},{"date":"2027-03-04","time":"7:00pm","name":"The Autumn Edit Runway"},{"date":"2027-03-04","time":"8:30pm","name":"New Romantic Runway x eBay"},{"date":"2027-03-05","time":"7:00pm","name":"Agequake Runway"},{"date":"2027-03-05","time":"8:30pm","name":"Avant Garde Runway"},{"date":"2027-03-06","time":"7:00pm","name":"WO/MAN Runway"},{"date":"2027-03-06","time":"8:30pm","name":"Grand Showcase: Aje"}]};
+</script>
+<script>
+function renderAll(){
+"use strict";
+const A = window.AFF;
+
+
+/* ---------- dates ---------- */
+const DAY = 864e5;
+const dn = s => { const p = s.split('-').map(Number); return Date.UTC(p[0], p[1]-1, p[2]) / DAY; };
+const dt = n => new Date(n * DAY);
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const pad = v => String(v).padStart(2, '0');
+const dd = n => { const x = dt(n); return pad(x.getUTCDate()) + '/' + pad(x.getUTCMonth()+1); };
+const ddy = n => dd(n) + '/' + dt(n).getUTCFullYear();
+const dShort = n => { const x = dt(n); return x.getUTCDate() + ' ' + MON[x.getUTCMonth()]; };
+const dWk = n => { const x = dt(n); return WD[x.getUTCDay()] + ' ' + x.getUTCDate() + ' ' + MON[x.getUTCMonth()]; };
+const dLong = n => dWk(n) + ' ' + dt(n).getUTCFullYear();
+const wday = n => dt(n).getUTCDay();
+
+const C = A.config, P = A.plan;
+const today = dn(A.meta.dataTo);
+const lastFull = A.meta.partialDay ? today - 1 : today;
+const rwTY = dn(C.runwayStartTY), rwLY = dn(C.runwayStartLY), OFF = rwTY - rwLY;
+const sTY = dn(C.seasonStartTY), eTY = dn(C.seasonEndTY);
+const fx = 1 / C.fxAudUsd;
+const daysTo = rwTY - today;
+const lyToday = today - OFF;
+
+/* ---------- formatting ---------- */
+const nf = (v, dp) => v.toLocaleString('en-AU', { minimumFractionDigits: dp || 0, maximumFractionDigits: dp || 0 });
+const neg = v => v < 0 ? '−' : '';
+const $0 = v => neg(v) + '$' + nf(Math.abs(v));
+const $2 = v => neg(v) + '$' + nf(Math.abs(v), 2);
+const $ax = v => v >= 1000 ? '$' + nf(v/1000, v % 1000 ? 1 : 0) + 'k' : '$' + nf(v, v % 1 ? 2 : 0);
+const n0 = v => nf(Math.round(v));
+const n1 = v => nf(v, v % 1 ? 1 : 0);
+const nAx = v => v >= 1000 ? nf(v/1000, v % 1000 ? 1 : 0) + 'k' : n1(v);
+const pc = v => nf(v * 100, 1) + '%';
+const rx = v => 'x' + nf(v, 2);
+const div = (a, b) => (b > 0 && a != null) ? a / b : null;
+const or = (v, f, na) => (v == null || !isFinite(v)) ? (na === undefined ? 'n/a' : na) : f(v);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const relDay = d => { const k = d - rwTY; return k < 0 ? (-k) + ' days to the first runway' : (k === 0 ? 'First runway night' : 'Runway week, night ' + (k + 1)); };
+const inDays = d => { const k = d - today; return k === 0 ? 'Today' : k === 1 ? 'Tomorrow' : k > 1 ? 'In ' + k + ' days' : (k === -1 ? 'Yesterday' : (-k) + ' days ago'); };
+
+/* ---------- icons + status ---------- */
+const ICON = {
+  good: '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#0aac23"/><path d="M4.4 8.3l2.4 2.4 4.8-5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  warning: '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .8l7.6 14H.4z" fill="#fbb315"/><rect x="7.1" y="5.2" width="1.8" height="5.2" fill="#0b0b0b"/><rect x="7.1" y="11.6" width="1.8" height="1.8" fill="#0b0b0b"/></svg>',
+  critical: '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#dc3c3d"/><path d="M5.2 5.2l5.6 5.6M10.8 5.2l-5.6 5.6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',
+  neutral: '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="#8a8a8a" stroke-width="2"/><path d="M5 8h6" stroke="#8a8a8a" stroke-width="2" stroke-linecap="round"/></svg>'
+};
+const status = (k, label) => '<span class="status">' + (ICON[k] || ICON.neutral) + '<span>' + esc(label) + '</span></span>';
+
+/* ---------- data ---------- */
+const mTY = A.metaTY.daily.map(r => ({ d: dn(r[0]), k: r[1], spend: r[2], impr: r[3], clicks: r[4], link: r[5], lpv: r[6], leads: r[7], purch: r[8], value: r[9] }));
+const mLY = A.metaLY.daily.map(r => ({ d: dn(r[0]), spend: r[1], impr: r[2], clicks: r[3], link: r[4], lpv: r[5], leads: 0, purch: r[6], value: r[7] }));
+const gTY = A.googleTY.daily.map(r => ({ d: dn(r[0]), k: r[1], costUSD: r[2], cost: r[2] * fx, impr: r[3], clicks: r[4], btc: r[5], purch: r[6], value: r[7] * fx }));
+const gLY = A.googleLY.daily.map(r => ({ d: dn(r[0]), costUSD: r[1], cost: r[1] * fx, impr: r[2], clicks: r[3], btc: r[4], purch: 0, value: 0 }));
+const FIELDS = ['spend','cost','costUSD','impr','clicks','link','lpv','leads','purch','value','btc'];
+function agg(rows, pred) {
+  const t = {}; FIELDS.forEach(f => t[f] = 0);
+  rows.forEach(r => { if (pred && !pred(r)) return; FIELDS.forEach(f => { if (r[f] != null) t[f] += r[f]; }); });
+  return t;
+}
+function byDay(rows, f) { const m = new Map(); rows.forEach(r => m.set(r.d, (m.get(r.d) || 0) + (r[f] || 0))); return m; }
+
+const mT = agg(mTY, r => r.d <= today), gT = agg(gTY, r => r.d <= today);
+const mLp = agg(mLY, r => r.d <= lyToday), gLp = agg(gLY, r => r.d <= lyToday);
+const mLf = agg(mLY), gLf = agg(gLY);
+const mFull = agg(mTY, r => r.d <= lastFull);
+const lgT = agg(mTY, r => r.k === 'leadgen' && r.d <= today);
+
+/* ---------- plan ---------- */
+const segs = P.segments.map(s => ({ a: dn(s.from), b: dn(s.to), v: s.perDay, lg: !!s.label }));
+const planDay = (d, which) => segs.reduce((t, s) => t + ((d >= s.a && d <= s.b && (which === 'all' || (which === 'lg') === s.lg)) ? s.v : 0), 0);
+const planCum = (d, which) => { let t = 0; for (let x = sTY; x <= d; x++) t += planDay(x, which || 'all'); return t; };
+const budget = C.metaTicketingBudget;
+const phases = P.phases.map(p => Object.assign({}, p, { a: dn(p.from), b: dn(p.to) }));
+const mainPh = phases.filter(p => p.n !== 'LG'), LG = phases.find(p => p.n === 'LG');
+const curPh = mainPh.find(p => today >= p.a && today <= p.b);
+const phaseOf = r => {
+  if (LG && r.k === 'leadgen' && r.d >= LG.a && r.d <= LG.b) return 'LG';
+  const p = mainPh.find(p => r.d >= p.a && r.d <= p.b); return p ? p.n : null;
+};
+const phAct = {}, phActFull = {}, phVal = {};
+mTY.forEach(r => {
+  if (r.d > today) return; const n = phaseOf(r); if (!n) return;
+  phAct[n] = (phAct[n] || 0) + r.spend; phVal[n] = (phVal[n] || 0) + r.value;
+  if (r.d <= lastFull) phActFull[n] = (phActFull[n] || 0) + r.spend;
+});
+function paceStatus(p) {
+  if (p == null) return status('neutral', 'Not started');
+  if (p >= 0.9 && p <= 1.1) return status('good', 'On pace');
+  if (p >= 0.75 && p <= 1.25) return status('warning', p < 1 ? 'Under' : 'Over');
+  return status('critical', p < 1 ? 'Well under' : 'Well over');
+}
+
+/* ---------- small builders ---------- */
+function delta(ty, ly, dir) {
+  if (ty == null || ly == null || !isFinite(ty) || !isFinite(ly) || ly === 0) return '<span class="delta na">n/a</span>';
+  const p = (ty - ly) / ly, up = p >= 0;
+  const cls = (dir === 0 || Math.abs(p) < 0.005) ? 'neu' : ((up ? 1 : -1) * dir > 0 ? 'pos' : 'neg');
+  return '<span class="delta ' + cls + '">' + (up ? '▲ ' : '▼ ') + nf(Math.abs(p) * 100) + '%</span>';
+}
+function tile(label, val, sub, cmp, extra) {
+  return '<div class="tile"><div class="t-label">' + label + '</div><div class="t-val">' + val + '</div>' +
+    (sub ? '<div class="t-sub">' + sub + '</div>' : '') + (extra || '') + (cmp ? '<div class="t-cmp">' + cmp + '</div>' : '') + '</div>';
+}
+function meter(val, max, planVal) {
+  const w = Math.max(0, Math.min(1, val / max)) * 100;
+  return '<div class="meter"><div class="meter-fill" style="width:' + w + '%"></div>' +
+    (planVal != null ? '<div class="meter-plan" style="left:' + Math.min(100, planVal / max * 100) + '%"></div>' : '') + '</div>';
+}
+function table(head, rows, opts) {
+  opts = opts || {};
+  let h = '<table class="dt"><thead><tr>' + head.map((c, i) => '<th' + ((opts.left || []).includes(i) ? ' class="l"' : '') + '>' + c + '</th>').join('') + '</tr></thead><tbody>';
+  rows.forEach(r => {
+    if (r.group) { h += '<tr class="grp"><td colspan="' + head.length + '">' + r.group + '</td></tr>'; return; }
+    h += '<tr' + (r.cls ? ' class="' + r.cls + '"' : '') + '>' + r.cells.map((c, i) => {
+      const cl = [(opts.left || []).includes(i) ? 'l' : '', (opts.wrap || []).includes(i) ? 'wrapc' : ''].filter(Boolean).join(' ');
+      return '<td' + (cl ? ' class="' + cl + '"' : '') + '>' + c + '</td>';
+    }).join('') + '</tr>';
+  });
+  return h + '</tbody></table>';
+}
+const set = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+
+/* ---------- header, marquee, hero ---------- */
+const refreshed = new Date(A.meta.refreshed);
+const refreshedTxt = refreshed.toLocaleString('en-AU', { timeZone: 'Australia/Melbourne', day: '2-digit', month: '2-digit', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+set('stamp', '<b>Data to ' + ddy(today) + (A.meta.partialDay ? ' (today, partial)' : '') + '</b>Refreshed ' + esc(refreshedTxt));
+
+const squiggle = '<svg width="30" height="10" viewBox="0 0 30 10" aria-hidden="true"><path d="M1 5 Q4.5 0 8 5 T15 5 T22 5 T29 5" stroke="#fff" stroke-width="1.8" fill="none"/></svg>';
+const mqItems = [daysTo + ' days to the runway'].concat(
+  A.timeline.keyDates.filter(k => dn(k.date) >= today).map(k => k.label + ' ' + dd(dn(k.date))));
+const mqHtml = mqItems.map(t => '<span class="item">' + esc(t) + squiggle + '</span>').join('');
+set('marquee', mqHtml + mqHtml + mqHtml + mqHtml);
+
+set('hero-eyebrow', '<span>' + esc(dLong(today)) + '</span>');
+set('hero-h1', daysTo > 0
+  ? '<span class="big">' + daysTo + '</span>days to the runway'
+  : (today <= dn(C.runwayEndTY) ? '<span class="big">Live</span>runway week' : '<span class="big">Done</span>season wrapped'));
+const onSale = dn(C.onSaleTY), festOpen = dn(C.festivalOpenTY);
+const subBits = [];
+if (onSale > today) subBits.push('<span>On sale in <b>' + (onSale - today) + ' days</b> (' + dShort(onSale) + ', 9am)</span>');
+else subBits.push('<span>On sale since <b>' + dShort(onSale) + '</b></span>');
+if (festOpen > today) subBits.push('<span>Festival opens in <b>' + (festOpen - today) + ' days</b></span>');
+subBits.push('<span>Last season, today lines up with <b>' + dWk(lyToday) + ' ' + dt(lyToday).getUTCFullYear() + '</b></span>');
+set('hero-sub', subBits.join(''));
+
+const nextItems = A.timeline.next.map(x => Object.assign({}, x, { d: dn(x.date) })).filter(x => x.d >= today);
+let nowHtml = '';
+if (curPh) {
+  nowHtml += '<div class="lab">Now: phase ' + curPh.n + ' of 7</div><h2>' + esc(curPh.name) + '</h2>' +
+    '<p><b>' + dShort(curPh.a) + ' to ' + dShort(curPh.b) + '</b> &middot; plan ' + esc(curPh.perDay) + ' a day, ' + $0(curPh.total) + ' for the phase</p>' +
+    '<p>' + esc(curPh.what) + '</p>';
+} else {
+  nowHtml += '<div class="lab">Now</div><h2>' + (today < sTY ? 'Pre-season' : 'Season wrapped') + '</h2>';
+}
+if (nextItems.length) {
+  const nx = nextItems[0];
+  nowHtml += '<div class="next"><div class="lab">Next: ' + esc(inDays(nx.d)) + ', ' + dWk(nx.d) + '</div><h3>' + esc(nx.title) + '</h3><p>' + esc(nx.detail) + '</p></div>';
+}
+set('hero-now', nowHtml);
+
+/* ---------- overview ---------- */
+const lyAt = 'last season at day −' + daysTo + ' (' + ddy(lyToday) + ')';
+set('ov-sub', 'Season to date, compared with ' + lyAt + '. Weekdays line up, so a Monday is compared with a Monday.' +
+  (A.meta.partialDay ? ' Today (' + dd(today) + ') is still filling in, so these comparisons run slightly low until the day is complete.' : ''));
+const spendTY = mT.spend + gT.cost, spendLY = mLp.spend + gLp.cost;
+const ordersTY = mT.purch + gT.purch, valueTY = mT.value + gT.value;
+const roasTY = div(mT.value, mT.spend), roasLY = div(mLp.value, mLp.spend);
+const cplTY = div(lgT.spend, lgT.leads);
+const planToday = planCum(today);
+set('ov-tiles', [
+  tile('Ad spend', $0(spendTY), 'Meta ' + $0(mT.spend) + ' &middot; Google ' + $0(gT.cost), delta(spendTY, spendLY, 0) + ' vs ' + $0(spendLY)),
+  tile('Ticket orders', n0(ordersTY), 'Meta ' + n0(mT.purch) + ' &middot; Google ' + n0(gT.purch), delta(ordersTY, mLp.purch, 1) + ' vs ' + n0(mLp.purch) + ' (Meta only last season)'),
+  tile('Ticket value', $0(valueTY), 'Purchase value, both platforms', delta(valueTY, mLp.value, 1) + ' vs ' + $0(mLp.value)),
+  tile('Meta ROAS', or(roasTY, rx), 'Meta purchase value / Meta spend', delta(roasTY, roasLY, 1) + ' vs ' + or(roasLY, rx)),
+  tile('Leads', n0(mT.leads), or(cplTY, $2) + ' per lead', 'No lead gen campaign last season'),
+  tile('Meta budget used', pc(mT.spend / budget), $0(mT.spend) + ' of ' + $0(budget), 'Plan to ' + dd(today) + ': ' + $0(planToday) + ' (dashed mark)', meter(mT.spend, budget, planToday))
+].join(''));
+
+
+/* ---------- budget ---------- */
+const planFull = planCum(lastFull);
+const paceAll = div(mFull.spend, planFull);
+const remaining = budget - mT.spend, daysLeft = eTY - today;
+const ydaySpend = agg(mTY, r => r.d === lastFull).spend;
+set('bud-tiles', [
+  tile('Meta spent', $0(mT.spend), pc(mT.spend / budget) + ' of ' + $0(budget) + ' to ' + dd(today)),
+  tile('Plan to date', $0(planFull), '1 Dec to ' + dShort(lastFull) + ' (last full day)'),
+  tile('Pacing', or(paceAll, pc), $0(mFull.spend) + ' spent to ' + dShort(lastFull), paceStatus(paceAll)),
+  tile('Remaining', $0(remaining), daysLeft + ' days left, ' + $0(remaining / Math.max(1, daysLeft)) + ' a day on average'),
+  tile('Plan today', $0(planDay(today, 'all')) + '<small style="font-size:.45em;font-weight:700"> /day</small>', 'Yesterday’s actual: ' + $0(ydaySpend))
+].join(''));
+
+const keyMarks = [
+  { d: today, label: 'Today' },
+  { d: onSale, label: 'On sale' },
+  { d: festOpen, label: 'Festival' },
+  { d: rwTY, label: 'Runway' }
+];
+const marksFor = xs => keyMarks.map(m => ({ i: m.d - xs[0], label: m.label, strong: m.label === 'Today' })).filter(m => m.i >= 0 && m.i < xs.length);
+function dateTick(xs) {
+  const n = xs.length;
+  return (x, i, bw) => {
+    if (n <= 16) return (bw >= 34 || i % 2 === 0) ? dShort(x) : null;
+    if (wday(x) !== 1) return null;
+    const every = Math.max(1, Math.ceil(54 / (bw * 7)));
+    const wk = Math.floor((x - xs[0]) / 7);
+    return wk % every === 0 ? dShort(x) : null;
+  };
+}
+const state = { budgetRange: 'season', metaMetric: 'spend', metaRange: 'todate', gMetric: 'cost', gRange: 'todate' };
+
+function budgetBuild() {
+  const end = state.budgetRange === 'season' ? eTY : Math.min(eTY, today + 28);
+  const xs = []; for (let x = sTY; x <= end; x++) xs.push(x);
+  const sp = byDay(mTY, 'spend'); let c = 0, pcum = 0; const act = [], plan = [];
+  xs.forEach(x => { pcum += planDay(x, 'all'); plan.push(pcum); if (x <= today) { c += sp.get(x) || 0; act.push(c); } else act.push(null); });
+  return {
+    title: 'Cumulative Meta spend against plan', xs: xs, height: 300,
+    series: [
+      { name: 'Plan', kind: 'line', dash: true, color: '#8a8a8a', values: plan, endLabel: v => 'Plan ' + $0(v) },
+      { name: 'Actual', kind: 'line', color: '#202020', values: act, endLabel: v => 'Actual ' + $0(v) }
+    ],
+    yFmt: $ax, tipFmt: $0, xText: x => dLong(x), xSub: x => relDay(x), xTick: dateTick(xs), markers: marksFor(xs), minMax: 100
+  };
+}
+
+const lgNote = LG ? 'Lead gen spend from ' + dShort(LG.a) + ' counts against the always-on lead gen line. ' : '';
+const phRows = phases.map(p => {
+  const which = p.n === 'LG' ? 'lg' : 'main';
+  let ptd = 0; for (let x = p.a; x <= Math.min(p.b, lastFull); x++) ptd += planDay(x, which);
+  const act = phAct[p.n] || 0, actF = phActFull[p.n] || 0;
+  const st = today > p.b ? 'Done' : today >= p.a ? 'Live' : 'Upcoming';
+  const pace = ptd > 0 ? actF / ptd : null;
+  return { cls: st === 'Live' ? 'live' : (st === 'Done' ? '' : 'dim'), cells: [
+    '<b>' + p.n + '</b>', esc(p.name), dShort(p.a) + ' to ' + dShort(p.b), esc(p.perDay), $0(p.total), ptd ? $0(ptd) : '', act ? $2(act) : (st === 'Upcoming' ? '' : '$0.00'),
+    st === 'Upcoming' ? '' : paceStatus(pace), st === 'Live' ? status('good', 'Live') : (st === 'Done' ? status('neutral', 'Done') : 'Upcoming'), esc(p.what)
+  ] };
+});
+const phTot = Object.values(phAct).reduce((a, b) => a + b, 0);
+phRows.push({ cls: 'total', cells: ['', 'Total', dShort(sTY) + ' to ' + dShort(eTY), '', $0(phases.reduce((t, p) => t + p.total, 0)), $0(planFull), $2(phTot), paceStatus(paceAll), '', ''] });
+set('phase-table', table(['#', 'Phase', 'Dates', 'Plan per day', 'Plan', 'Plan to ' + dd(lastFull), 'Actual', 'Pacing to ' + dd(lastFull), 'Status', 'What runs'], phRows, { left: [0, 1, 2, 3, 8, 9], wrap: [9] }));
+set('phase-note', lgNote + 'Pacing compares spend with plan up to the last full day (' + dd(lastFull) + '), so today’s part-day doesn’t drag it down. On pace means 90% to 110% of plan.');
+
+const afbeSpend = (A.afbe && A.afbe.spend) || 0, afbeCamps = (A.afbe && A.afbe.campaigns) || 0;
+set('afbe', '<h3>AFBE (business event), Meta</h3><div class="t-val">' + $0(afbeSpend) + '</div><div class="t-sub">of ' + $0(C.afbeMetaBudget) + ' Meta (plus ' + $0(750) + ' LinkedIn, not tracked here)</div>' +
+  meter(afbeSpend, C.afbeMetaBudget, null) + '<div class="meter-key"><span>' + (afbeCamps ? afbeCamps + (afbeCamps === 1 ? ' campaign' : ' campaigns') : 'No AFBE campaign yet') + '</span><span>' +
+  (afbeSpend > 0 ? status('good', 'Spending') : status('neutral', 'No spend yet')) + '</span></div>' +
+  '<p class="note">Spend to date on Meta campaigns with AFBE in the name. The end date isn’t in the plan, so pacing isn’t shown.</p>');
+
+const mStart = (() => { const x = dt(today); return Date.UTC(x.getUTCFullYear(), x.getUTCMonth(), 1) / DAY; })();
+const gMtd = agg(gTY, r => r.d >= mStart && r.d <= today).costUSD;
+const gBudgetsUSD = C.googleCampaigns.reduce((t, c) => t + (c.budgetUSD || 0), 0);
+set('grant', '<h3>Google Grant, ' + MON[dt(today).getUTCMonth()] + ' to date</h3><div class="t-val">US$' + nf(gMtd, 2) + '</div><div class="t-sub">of US$' + nf(C.grantMonthlyCapUSD) + ' a month (about ' + $0(C.grantMonthlyCapUSD * fx) + ')</div>' +
+  meter(gMtd, C.grantMonthlyCapUSD, null) + '<div class="meter-key"><span>Daily cap US$' + C.grantDailyCapUSD + '</span><span>' +
+  (gT.costUSD > 0 ? status('good', 'Spending') : status('neutral', 'No spend yet')) + '</span></div>' +
+  '<p class="note">The six PAFF_ campaigns carry US$' + nf(gBudgetsUSD, 2) + ' a day in budgets between them, above the Grant’s US$' + C.grantDailyCapUSD + ' daily cap. Google limits spend to the cap, so read the budgets as a ceiling.</p>');
+
+/* ---------- meta ---------- */
+function metaCells(t, reach, freq) {
+  return [$2(t.spend), n0(t.impr), reach != null ? n0(reach) : '', freq ? nf(freq, 2) : '', or(div(t.spend * 1000, t.impr), $2, ''), n0(t.link), or(div(t.link, t.impr), pc, ''),
+    or(div(t.spend, t.link), $2, ''), n0(t.lpv), n0(t.leads), or(div(t.spend, t.leads), $2, ''), n0(t.purch), $0(t.value), or(div(t.value, t.spend), rx, ''), or(div(t.spend, t.purch), $2, '')];
+}
+const metaHead = ['Campaign', 'Status', 'Spend', 'Impr.', 'Reach', 'Freq.', 'CPM', 'Link clicks', 'Link CTR', 'CPC (link)', 'LPV', 'Leads', 'CPL', 'Orders', 'Value', 'ROAS', 'Cost per order'];
+const ROLE = { leadgen: 'Lead gen', retarget: 'Retargeting' };
+const camRows = C.metaCampaigns.map(c => {
+  const t = agg(mTY, r => r.k === c.key && r.d <= today);
+  const recent = agg(mTY, r => r.k === c.key && r.d >= today - 1 && r.d <= today).spend > 0;
+  const ct = (A.metaTY.campaignTotals || {})[c.key] || {};
+  return { cells: ['<b>' + esc(c.name) + '</b><small>' + esc(ROLE[c.key] || 'Campaign') + '</small>', recent ? status('good', 'Spending') : status('neutral', 'No spend yet')].concat(metaCells(t, ct.reach || null, ct.frequency || null)) };
+});
+camRows.push({ cls: 'total', cells: ['Total', ''].concat(metaCells(mT, A.metaTY.total.reach, A.metaTY.total.frequency)) });
+set('meta-camps', table(metaHead, camRows, { left: [0, 1] }));
+
+const adsHead = ['Ad set', 'Spend', 'Share', 'Impr.', 'Reach', 'Freq.', 'CPM', 'Link clicks', 'Link CTR', 'LPV', 'Leads', 'CPL', 'Lead rate'];
+const adsTot = A.metaTY.adsets.reduce((t, a) => t + a.spend, 0);
+set('meta-adsets', table(adsHead, A.metaTY.adsets.map(a => ({ cells: [
+  '<b>' + esc(a.geo) + '</b><small>' + esc(a.name) + '</small>', $2(a.spend), or(div(a.spend, adsTot), pc), n0(a.impressions), n0(a.reach), or(div(a.impressions, a.reach), v => nf(v, 2)),
+  or(div(a.spend * 1000, a.impressions), $2), n0(a.linkClicks), or(div(a.linkClicks, a.impressions), pc), n0(a.lpv), n0(a.leads), or(div(a.spend, a.leads), $2), or(div(a.leads, a.clicks), pc)
+] })), { left: [0] }));
+set('adset-note', 'Lead rate is leads over all clicks, since instant forms open without a link click. Ad set reach is season to date and can’t be added across ad sets.');
+
+const META_M = {
+  spend: { label: 'Spend', fmt: $2, ax: $ax, minMax: 50 },
+  impr: { label: 'Impressions', fmt: n0, ax: nAx, minMax: 100, integer: true },
+  link: { label: 'Link clicks', fmt: n0, ax: nAx, minMax: 10, integer: true },
+  leads: { label: 'Instant form leads', fmt: n0, ax: nAx, minMax: 10, integer: true, noLY: true },
+  purch: { label: 'Ticket orders', fmt: n0, ax: nAx, minMax: 4, integer: true },
+  value: { label: 'Ticket value', fmt: $0, ax: $ax, minMax: 100 }
+};
+const G_M = {
+  cost: { label: 'Spend (A$)', fmt: $2, ax: $ax, minMax: 50 },
+  impr: { label: 'Impressions', fmt: n0, ax: nAx, minMax: 100, integer: true },
+  clicks: { label: 'Clicks', fmt: n0, ax: nAx, minMax: 10, integer: true },
+  btc: { label: 'Buy Ticket clicks', fmt: v => nf(v, v % 1 ? 1 : 0), ax: nAx, minMax: 4 },
+  purch: { label: 'Ticket purchases', fmt: n0, ax: nAx, minMax: 4, integer: true, noLY: true }
+};
+function dailyBuild(rowsTY, rowsLY, M, key, range) {
+  const m = M[key];
+  const end = range === 'season' ? eTY : Math.max(today, sTY + 13);
+  const xs = []; for (let x = sTY; x <= end; x++) xs.push(x);
+  const ty = byDay(rowsTY, key), ly = byDay(rowsLY, key);
+  return {
+    title: m.label, xs: xs, height: 280, integer: m.integer, minMax: m.minMax,
+    series: [
+      { name: '2027 season', kind: 'bar', color: '#202020', values: xs.map(x => x <= today ? (ty.get(x) || 0) : null) },
+      { name: '2026 season, same day to runway', kind: 'line', dash: true, color: '#8a8a8a', values: m.noLY ? null : xs.map(x => ly.get(x - OFF) || 0) }
+    ],
+    yFmt: m.ax, tipFmt: m.fmt, xText: x => dLong(x), xSub: x => relDay(x) + '. Last season: ' + dLong(x - OFF),
+    tableX: x => ddy(x) + ' (2026 season: ' + ddy(x - OFF) + ')', xTick: dateTick(xs), markers: marksFor(xs).filter(mk => mk.label !== 'Today' || range === 'season')
+  };
+}
+function metaNote() {
+  const m = META_M[state.metaMetric];
+  document.getElementById('meta-daily-title').textContent = 'Daily ' + m.label.toLowerCase();
+  set('meta-daily-note', m.noLY ? '<div class="empty-note">' + ICON.neutral + '<span>Last season had no lead gen campaign, so there’s no grey line for leads.</span></div>' : '');
+}
+
+/* ---------- google ---------- */
+const gHead = ['Campaign', 'Status', 'Budget/day (US$)', 'Budget/day (A$)', 'Spend (A$)', 'Impr.', 'Clicks', 'CTR', 'CPC (A$)', 'Buy Ticket clicks', 'Purchases', 'Value (A$)', 'ROAS', 'Impr. share'];
+function gCells(t, is) {
+  return [$2(t.cost), n0(t.impr), n0(t.clicks), or(div(t.clicks, t.impr), pc, ''), or(div(t.cost, t.clicks), $2, ''), nf(t.btc, t.btc % 1 ? 1 : 0), n0(t.purch), $0(t.value), or(div(t.value, t.cost), rx, ''), is != null ? pc(is) : ''];
+}
+const gRows = C.googleCampaigns.map(c => {
+  const t = agg(gTY, r => r.k === c.key && r.d <= today);
+  const is = ((A.googleTY.campaignTotals || {})[c.key] || {}).impressionShare;
+  const st = t.costUSD > 0 && agg(gTY, r => r.k === c.key && r.d >= today - 1).costUSD > 0 ? status('good', 'Spending') : status('neutral', c.status);
+  return { cells: ['<b>' + esc(c.name) + '</b>', st, nf(c.budgetUSD, 2), nf(c.budgetUSD * fx, 2)].concat(gCells(t, is)) };
+});
+gRows.push({ cls: 'total', cells: ['Total', '', nf(gBudgetsUSD, 2), nf(gBudgetsUSD * fx, 2)].concat(gCells(gT, null)) });
+set('g-camps', table(gHead, gRows, { left: [0, 1] }));
+set('g-note', gTY.length ? 'Purchases are the Ticket Purchase (Ticketmaster) action. Buy Ticket clicks are the GA4 import, clicks out to Ticketmaster.' :
+  'No spend yet. Purchases are the Ticket Purchase (Ticketmaster) action. Buy Ticket clicks are the GA4 import, clicks out to Ticketmaster.');
+set('g-ly', table(['Campaign', 'Cost (US$)', 'Cost (A$)', 'Impr.', 'Clicks', 'CTR', 'CPC (A$)', 'Impr. share'],
+  A.googleLY.campaigns.map(c => ({ cells: [esc(c.name), nf(c.costUSD, 2), $2(c.costUSD * fx), n0(c.impressions), n0(c.clicks), or(div(c.clicks, c.impressions), pc), or(div(c.costUSD * fx, c.clicks), $2), pc(c.impressionShare)] }))
+  .concat([{ cls: 'total', cells: ['Total', nf(A.googleLY.campaigns.reduce((t, c) => t + c.costUSD, 0), 2), $2(A.googleLY.campaigns.reduce((t, c) => t + c.costUSD, 0) * fx), n0(A.googleLY.campaigns.reduce((t, c) => t + c.impressions, 0)), n0(A.googleLY.campaigns.reduce((t, c) => t + c.clicks, 0)), '', '', ''] }]), { left: [0] }));
+function gNote() {
+  const m = G_M[state.gMetric];
+  let h = '';
+  if (!gTY.length) h += '<div class="empty-note">' + ICON.neutral + '<span>No Google spend yet. The grey line is last season at the same number of days out.</span></div>';
+  if (m.noLY) h += '<div class="empty-note">' + ICON.neutral + '<span>Last season didn’t track purchases on Google, so there’s no grey line here.</span></div>';
+  set('g-daily-note', h);
+}
+
+/* ---------- chart engine ---------- */
+const tt = document.getElementById('tt');
+function showTip(cx, cy, html) {
+  tt.innerHTML = html; tt.style.display = 'block';
+  const w = tt.offsetWidth, h = tt.offsetHeight, vw = window.innerWidth, vh = window.innerHeight;
+  let x = cx + 16, y = cy + 16;
+  if (x + w > vw - 8) x = cx - w - 16;
+  if (y + h > vh - 8) y = cy - h - 16;
+  tt.style.left = Math.max(8, x) + 'px'; tt.style.top = Math.max(8, y) + 'px';
+}
+const hideTip = () => { tt.style.display = 'none'; };
+function niceTicks(max, integer) {
+  if (!(max > 0)) max = 1;
+  const raw = max / 5, p =Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p;
+  let st = (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p;
+  if (integer) st = Math.max(1, Math.round(st));
+  const out = []; let v = 0;
+  for (let guard = 0; guard < 50; guard++) { out.push(+v.toFixed(8)); if (v >= max - 1e-9) break; v += st; }
+  return out;
+}
+function barPath(x, y, w, h, r, fill) {
+  if (h <= 0.2) return '';
+  r = Math.min(r, w / 2, h);
+  return '<path d="M' + x + ',' + (y + h) + 'V' + (y + r) + 'Q' + x + ',' + y + ' ' + (x + r) + ',' + y + 'H' + (x + w - r) + 'Q' + (x + w) + ',' + y + ' ' + (x + w) + ',' + (y + r) + 'V' + (y + h) + 'Z" fill="' + fill + '"/>';
+}
+function swatch(sr) {
+  return sr.kind === 'bar' ? '<i style="width:10px;height:10px;background:' + sr.color + ';display:inline-block;border-radius:2px 2px 0 0"></i>'
+    : '<svg width="22" height="8" aria-hidden="true"><line x1="1" x2="21" y1="4" y2="4" stroke="' + sr.color + '" stroke-width="2"' + (sr.dash ? ' stroke-dasharray="5 3"' : '') + '/></svg>';
+}
+function drawChart(host, o) {
+  const series = o.series.filter(s => s.values);
+  const W = Math.max(300, host.clientWidth), H = o.height || 260;
+  const hasMk = (o.markers || []).length > 0;
+  const hasEnd = series.some(s => s.endLabel);
+  const m = { l: 54, r: hasEnd ? (o.endPad || 112) : 12, t: hasMk ? 38 : 12, b: 28 };
+  const pw = W - m.l - m.r, ph = H - m.t - m.b, n = o.xs.length, bw = pw / n;
+  let vmax = 0; series.forEach(s => s.values.forEach(v => { if (v != null && v > vmax) vmax = v; }));
+  const yt = niceTicks(Math.max(vmax, o.minMax || 0), o.integer), ymax = yt[yt.length - 1];
+  const X = i => m.l + (i + 0.5) * bw, Y = v => m.t + ph - (v / ymax) * ph;
+  let s = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(o.title || 'Chart') + '">';
+  yt.forEach(v => { const y = Y(v).toFixed(1); s += '<line x1="' + m.l + '" x2="' + (m.l + pw) + '" y1="' + y + '" y2="' + y + '" stroke="' + (v === 0 ? '#c2c2c2' : '#e7e7e7') + '"/><text x="' + (m.l - 8) + '" y="' + (+y + 4) + '" text-anchor="end" class="ax">' + o.yFmt(v) + '</text>'; });
+  o.xs.forEach((x, i) => { const t = o.xTick(x, i, bw); if (t) s += '<line x1="' + X(i) + '" x2="' + X(i) + '" y1="' + (m.t + ph) + '" y2="' + (m.t + ph + 4) + '" stroke="#c2c2c2"/><text x="' + X(i) + '" y="' + (H - 9) + '" text-anchor="middle" class="ax">' + t + '</text>'; });
+  s += '<rect class="hband" x="0" y="' + m.t + '" width="' + Math.max(1, bw) + '" height="' + ph + '" fill="#000" fill-opacity=".05" style="display:none"/>';
+  // markers, staggered so labels don't collide
+  const lvlEnd = [-1e9, -1e9];
+  (o.markers || []).slice().sort((a, b) => a.i - b.i).forEach(mk => {
+    const x = X(mk.i), w = mk.label.length * 6.6 + 8;
+    let lvl = x >= lvlEnd[0] ? 0 : (x >= lvlEnd[1] ? 1 : 0);
+    const right = x + 4 + w > W;
+    lvlEnd[lvl] = right ? x + 4 : x + 4 + w;
+    const ly = lvl === 0 ? m.t - 22 : m.t - 9;
+    s += '<line x1="' + x + '" x2="' + x + '" y1="' + (ly + 3) + '" y2="' + (m.t + ph) + '" stroke="#202020" stroke-width="' + (mk.strong ? 1.5 : 1) + '"' + (mk.strong ? '' : ' stroke-dasharray="2 3"') + '/>';
+    s += '<text x="' + (right ? x - 4 : x + 4) + '" y="' + ly + '" class="mk" text-anchor="' + (right ? 'end' : 'start') + '">' + esc(mk.label) + '</text>';
+  });
+  series.filter(sr => sr.kind === 'bar').forEach(sr => {
+    const w = Math.max(1, Math.min(18, bw - 2));
+    sr.values.forEach((v, i) => { if (!v) return; const y = Y(v); s += barPath(X(i) - w / 2, y, w, m.t + ph - y, Math.min(4, w / 2), sr.color); });
+  });
+  const lines = series.filter(sr => sr.kind === 'line');
+  const endLabels = [];
+  lines.forEach(sr => {
+    let d = '', pen = false, li = -1;
+    sr.values.forEach((v, i) => { if (v == null) { pen = false; return; } d += (pen ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(v).toFixed(1); pen = true; li = i; });
+    s += '<path d="' + d + '" fill="none" stroke="' + sr.color + '" stroke-width="2"' + (sr.dash ? ' stroke-dasharray="6 4"' : '') + ' stroke-linejoin="round" stroke-linecap="round"/>';
+    if (li >= 0 && !sr.dash) s += '<circle cx="' + X(li) + '" cy="' + Y(sr.values[li]) + '" r="4" fill="' + sr.color + '" stroke="#fff" stroke-width="2"/>';
+    if (li >= 0 && sr.endLabel) endLabels.push({ x: X(li) + 8, y: Y(sr.values[li]) + 4, text: sr.endLabel(sr.values[li]), color: sr.color });
+  });
+  endLabels.sort((a, b) => a.y - b.y);
+  for (let i = 1; i < endLabels.length; i++) {
+    const a = endLabels[i - 1], b = endLabels[i];
+    if (Math.abs(b.x - a.x) < 150 && b.y - a.y < 15) b.y = a.y + 15;
+  }
+  endLabels.forEach(l => {
+    const w = l.text.length * 7; let x = l.x, anchor = 'start';
+    if (x + w > W - 2) { x = W - 2; anchor = 'end'; }
+    s += '<text x="' + x + '" y="' + Math.min(l.y, m.t + ph + 2) + '" class="el" fill="' + l.color + '" text-anchor="' + anchor + '">' + esc(l.text) + '</text>';
+  });
+  s += '<line class="cross" x1="0" x2="0" y1="' + m.t + '" y2="' + (m.t + ph) + '" stroke="#202020" stroke-width="1" style="display:none"/>';
+  lines.forEach(sr => { s += '<circle class="hdot" r="4.5" fill="' + sr.color + '" stroke="#fff" stroke-width="2" style="display:none"/>'; });
+  s += '<rect class="hit" x="' + m.l + '" y="0" width="' + pw + '" height="' + H + '" fill="transparent"/></svg>';
+  const legend = (series.length > 1 && !o.noLegend) ?'<div class="legend">' + series.map(sr => '<span>' + swatch(sr) + esc(sr.name) + '</span>').join('') + '</div>' : '';
+  host.innerHTML = legend + s;
+  const svg = host.querySelector('svg'), cross = svg.querySelector('.cross'), band = svg.querySelector('.hband'), dots = Array.from(svg.querySelectorAll('.hdot'));
+  const hide = () => { cross.style.display = 'none'; band.style.display = 'none'; dots.forEach(d => d.style.display = 'none'); hideTip(); };
+  svg.addEventListener('pointermove', e => {
+    const r = svg.getBoundingClientRect(), i = Math.floor((e.clientX - r.left - m.l) / bw);
+    if (i < 0 || i >= n) { hide(); return; }
+    cross.setAttribute('x1', X(i)); cross.setAttribute('x2', X(i)); cross.style.display = '';
+    band.setAttribute('x', m.l + i * bw); band.style.display = series.some(sr => sr.kind === 'bar') ? '' : 'none';
+    dots.forEach((dEl, j) => { const v = lines[j].values[i]; if (v == null) { dEl.style.display = 'none'; return; } dEl.setAttribute('cx', X(i)); dEl.setAttribute('cy', Y(v)); dEl.style.display = ''; });
+    let html = '<div class="h">' + esc(o.xText(o.xs[i])) + '</div>' + (o.xSub ? '<div class="s">' + esc(o.xSub(o.xs[i])) + '</div>' : '');
+    series.forEach(sr => { const v = sr.values[i]; html += '<div class="r"><span>' + swatch(sr) + esc(sr.name) + '</span><b>' + (v == null ? 'n/a' : (sr.fmt || o.tipFmt || o.yFmt)(v)) + '</b></div>'; });
+    showTip(e.clientX, e.clientY, html);
+  });
+  svg.addEventListener('pointerleave', hide);
+}
+function chartTable(o) {
+  const ss = o.series.filter(s => s.values);
+  let h = '<div class="tw"><table class="dt"><thead><tr><th>' + (o.xHead || 'Date') + '</th>' + ss.map(s => '<th>' + esc(s.name) + '</th>').join('') + '</tr></thead><tbody>';
+  o.xs.forEach((x, i) => {
+    h += '<tr><td>' + esc((o.tableX || o.xText)(x)) + '</td>' + ss.map(s => { const v = s.values[i]; return '<td>' + (v == null ? '' : (s.fmt || o.tipFmt || o.yFmt)(v)) + '</td>'; }).join('') + '</tr>';
+  });
+  return h + '</tbody></table></div>';
+}
+const renderers = {};
+function mount(id, build, before) {
+  const host = document.getElementById(id), tbl = document.getElementById(id + '-tbl');
+  const r = () => { if (before) before(); const o = build(); drawChart(host, o); if (tbl) tbl.innerHTML = chartTable(o); };
+  renderers[id] = r; r(); return r;
+}
+
+mount('ch-budget', budgetBuild);
+mount('ch-meta', () => dailyBuild(mTY, mLY, META_M, state.metaMetric, state.metaRange), metaNote);
+mount('ch-google', () => dailyBuild(gTY, gLY, G_M, state.gMetric, state.gRange), gNote);
+const segMap = { budgetRange: 'ch-budget', metaMetric: 'ch-meta', metaRange: 'ch-meta', gMetric: 'ch-google', gRange: 'ch-google' };
+document.addEventListener('click', e => {
+  const b = e.target.closest('.seg button'); if (!b) return;
+  const seg = b.parentElement.dataset.seg; state[seg] = b.dataset.v;
+  b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+  if (renderers[segMap[seg]]) renderers[segMap[seg]]();
+});
+
+/* ---------- year on year ---------- */
+set('yoy-sub', 'Running totals by days before the first runway night (1 Mar 2027 this season, 23 Feb 2026 last season). Day −' + daysTo + ' is today. Google dollars are in AUD.');
+set('yoy-legend', '<span>' + swatch({ kind: 'line', color: '#202020' }) + '2027 season</span><span>' + swatch({ kind: 'line', color: '#8a8a8a', dash: true }) + '2026 season</span>');
+const K0 = -105, K1 = 5;
+function cumBuild(tyRows, lyRows, f, fmt, ax, label, integer) {
+  const ks = []; for (let k = K0; k <= K1; k++) ks.push(k);
+  const ty = byDay(tyRows, f), ly = byDay(lyRows, f);
+  let a = tyRows.filter(r => r.d < rwTY + K0).reduce((t, r) => t + (r[f] || 0), 0);
+  let b = lyRows.filter(r => r.d < rwLY + K0).reduce((t, r) => t + (r[f] || 0), 0);
+  const tyv = ks.map(k => { const d = rwTY + k; if (d > today || d < sTY) return null; a += ty.get(d) || 0; return a; });
+  const lyv = ks.map(k => { b += ly.get(rwLY + k) || 0; return b; });
+  return {
+    title: label, xs: ks, height: 210, integer: integer, endPad: 92, minMax: integer ? 4 : 10, noLegend: true,
+    series: [
+      { name: '2026 season', kind: 'line', dash: true, color: '#8a8a8a', values: lyv, endLabel: v => '2026 ' + fmt(v) },
+      { name: '2027 season', kind: 'line', color: '#202020', values: tyv, endLabel: v => '2027 ' + fmt(v) }
+    ],
+    yFmt: ax, tipFmt: fmt, xHead: 'Day', xText: k => (k < 0 ? (-k) + ' days to runway' : (k === 0 ? 'First runway night' : 'Runway night ' + (k + 1))),
+    xSub: k => '2027: ' + dLong(rwTY + k) + '. 2026: ' + dLong(rwLY + k),
+    tableX: k => (k < 0 ? '−' + (-k) : (k === 0 ? '0' : '+' + k)) + ' (' + ddy(rwTY + k) + ' / ' + ddy(rwLY + k) + ')',
+    xTick: (k) => (k % 20 === 0 ? (k === 0 ? 'Runway' : '−' + (-k)) : null),
+    markers: [{ i: -daysTo - K0, label: 'Today', strong: true }].filter(mk => mk.i >= 0 && mk.i < ks.length)
+  };
+}
+const MULTI = [
+  { id: 'mm-mspend', label: 'Meta spend', ty: mTY, ly: mLY, f: 'spend', fmt: $0, ax: $ax, tyv: mT.spend, lyv: mLp.spend },
+  { id: 'mm-morders', label: 'Meta ticket orders', ty: mTY, ly: mLY, f: 'purch', fmt: n0, ax: nAx, int: true, tyv: mT.purch, lyv: mLp.purch, dir: 1 },
+  { id: 'mm-mvalue', label: 'Meta ticket value', ty: mTY, ly: mLY, f: 'value', fmt: $0, ax: $ax, tyv: mT.value, lyv: mLp.value, dir: 1 },
+  { id: 'mm-gspend', label: 'Google spend (A$)', ty: gTY, ly: gLY, f: 'cost', fmt: $0, ax: $ax, tyv: gT.cost, lyv: gLp.cost },
+  { id: 'mm-gclicks', label: 'Google clicks', ty: gTY, ly: gLY, f: 'clicks', fmt: n0, ax: nAx, int: true, tyv: gT.clicks, lyv: gLp.clicks, dir: 1 },
+  { id: 'mm-gbtc', label: 'Google Buy Ticket clicks', ty: gTY, ly: gLY, f: 'btc', fmt: n0, ax: nAx, tyv: gT.btc, lyv: gLp.btc, dir: 1 }
+];
+set('multis', MULTI.map(mm => '<div><h3>' + mm.label + '</h3><div class="cmp">Today ' + mm.fmt(mm.tyv) + ' vs ' + mm.fmt(mm.lyv) + ' at the same point ' + delta(mm.tyv, mm.lyv, mm.dir || 0) + '</div><div class="chart" id="' + mm.id + '"></div><details class="tbl"><summary>Table view</summary><div id="' + mm.id + '-tbl"></div></details></div>').join(''));
+MULTI.forEach(mm => mount(mm.id, () => cumBuild(mm.ty, mm.ly, mm.f, mm.fmt, mm.ax, mm.label, mm.int)));
+
+const kpis = [
+  { group: 'Meta' },
+  ['Spend', mT.spend, mLp.spend, mLf.spend, $0, 0],
+  ['Impressions', mT.impr, mLp.impr, mLf.impr, n0, 0],
+  ['Reach', A.metaTY.total.reach, null, A.metaLY.total.reach, n0, 0, 'Not pulled by day'],
+  ['Frequency', A.metaTY.total.frequency, null, A.metaLY.total.frequency, v => nf(v, 2), 0, 'Not pulled by day'],
+  ['Link clicks', mT.link, mLp.link, mLf.link, n0, 1],
+  ['Link CTR', div(mT.link, mT.impr), div(mLp.link, mLp.impr), div(mLf.link, mLf.impr), pc, 1],
+  ['Cost per link click', div(mT.spend, mT.link), div(mLp.spend, mLp.link), div(mLf.spend, mLf.link), $2, -1],
+  ['Landing page views', mT.lpv, mLp.lpv, mLf.lpv, n0, 1],
+  ['Instant form leads', mT.leads, null, null, n0, 1, 'No lead gen'],
+  ['Cost per lead', cplTY, null, null, $2, -1, 'No lead gen'],
+  ['Ticket orders', mT.purch, mLp.purch, mLf.purch, n0, 1],
+  ['Ticket value', mT.value, mLp.value, mLf.value, $0, 1],
+  ['ROAS', div(mT.value, mT.spend), div(mLp.value, mLp.spend), div(mLf.value, mLf.spend), rx, 1],
+  ['Cost per order', div(mT.spend, mT.purch), div(mLp.spend, mLp.purch), div(mLf.spend, mLf.purch), $2, -1],
+  { group: 'Google (A$)' },
+  ['Spend', gT.cost, gLp.cost, gLf.cost, $0, 0],
+  ['Impressions', gT.impr, gLp.impr, gLf.impr, n0, 0],
+  ['Clicks', gT.clicks, gLp.clicks, gLf.clicks, n0, 1],
+  ['CTR', div(gT.clicks, gT.impr), div(gLp.clicks, gLp.impr), div(gLf.clicks, gLf.impr), pc, 1],
+  ['CPC', div(gT.cost, gT.clicks), div(gLp.cost, gLp.clicks), div(gLf.cost, gLf.clicks), $2, -1],
+  ['Buy Ticket clicks', gT.btc, gLp.btc, gLf.btc, v => nf(v, v % 1 ? 1 : 0), 1],
+  ['Ticket purchases', gT.purch, null, null, n0, 1, 'Not tracked'],
+  ['Purchase value', gT.value, null, null, $0, 1, 'Not tracked']
+];
+set('kpi-table', table(['Metric', 'This season to ' + dd(today), 'Last season to ' + ddy(lyToday), 'Change', 'Last season, full'],
+  kpis.map(k => k.group ? k : { cells: [k[0], or(k[1], k[4]), or(k[2], k[4], k[6]), (k[2] == null ? '' : delta(k[1], k[2], k[5])), or(k[3], k[4], k[6])] }), { left: [0] }));
+
+set('roas-table', table(['#', 'Phase', 'Dates', 'Last season window', 'Last season ROAS', 'This season spend', 'This season value', 'This season ROAS', 'Status'],
+  mainPh.map(p => {
+    const st = today > p.b ? 'Done' : today >= p.a ? 'Live' : 'Upcoming';
+    const sp = phAct[p.n] || 0, val = phVal[p.n] || 0;
+    const r = st === 'Upcoming' ? null : div(val, sp);
+    let verdict = '';
+    if (p.b < onSale && val === 0) verdict = status('neutral', 'Pre-sale');
+    else if (r != null && p.lyRoas) verdict =r >= p.lyRoas ? status('good', 'Ahead') : status(st === 'Live' ? 'warning' : 'critical', 'Behind');
+    return { cls: st === 'Live' ? 'live' : (st === 'Upcoming' ? 'dim' : ''), cells: ['<b>' + p.n + '</b>', esc(p.name), dShort(p.a) + ' to ' + dShort(p.b), esc(p.lyLabel || ''), or(p.lyRoas, rx), st === 'Upcoming' ? '' : $2(sp), st === 'Upcoming' ? '' : $0(val), st === 'Upcoming' ? '' : or(r, rx), verdict || (st === 'Upcoming' ? 'Upcoming' : '')] };
+  }), { left: [0, 1, 2, 3, 8] }));
+
+/* ---------- timeline ---------- */
+const span = eTY - sTY + 1, px = d => ((d - sTY) / span * 100);
+let tr = '';
+A.timeline.windows.forEach(w => { const a = Math.max(sTY, dn(w.from)), b = Math.min(eTY, dn(w.to)); tr += '<div class="win" style="left:' + px(a) + '%;width:' + ((b - a + 1) / span * 100) + '%" title="' + esc(w.label + ', ' + dShort(dn(w.from)) + ' to ' + dShort(dn(w.to))) + '">' + esc(w.label) + '</div>'; });
+tr += '<div class="phs">' + mainPh.map(p => {
+  const st = today > p.b ? 'done' : today >= p.a ? 'live' : '';
+  return '<div class="ph ' + st + '" style="left:' + px(p.a) + '%;width:' + ((p.b - p.a + 1) / span * 100) + '%" title="' + esc('Phase ' + p.n + ': ' + p.name + ', ' + dShort(p.a) + ' to ' + dShort(p.b) + ', ' + $0(p.total)) + '"><b>' + p.n + '</b><span>' + esc(p.name) + '</span><em>' + dShort(p.a) + ' to ' + dShort(p.b) + ' &middot; ' + $0(p.total) + '</em>' +
+    (st === 'live' ? '<div class="prog" style="width:' + ((today - p.a + 0.5) / (p.b - p.a + 1) * 100) + '%"></div>' : '') + '</div>';
+}).join('') + '</div>';
+A.timeline.keyDates.forEach((k, i) => { tr += '<div class="kd-mk" style="left:' + (px(dn(k.date)) + 0.5 / span * 100) + '%"><i>' + (i + 1) + '</i></div>'; });
+for (let d = sTY; d <= eTY; d++) { if (dt(d).getUTCDate() === 1) tr += '<div class="mo" style="left:' + px(d) + '%">' + MON[dt(d).getUTCMonth()] + ' ' + dt(d).getUTCFullYear() + '</div>'; }
+if (today >= sTY && today <= eTY) tr += '<div class="today-mk" style="z-index:2;left:' + (px(today) + 0.5 / span * 100) + '%"><span' + (px(today) > 85 ? ' style="left:auto;right:0"' : '') + '>Today ' + dd(today) + '</span></div>';
+set('track', tr);
+set('kds', A.timeline.keyDates.map((k, i) => { const d = dn(k.date); return '<div class="kd' + (d < today ? ' past' : '') + '"><div class="n">' + (i + 1) + '</div><div class="d">' + dShort(d) + '</div><div class="t">' + esc(k.label) + '</div><div class="r">' + WD[wday(d)] + ' &middot; ' + inDays(d) + '</div></div>'; }).join(''));
+function nxStatus(s) {
+  if (/^(assets not in|waiting)/i.test(s)) return status('warning', s);
+  if (/^(built|assets in)/i.test(s)) return status('good', s);
+  return status('neutral', s);
+}
+set('next', A.timeline.next.map(x => {
+  const d = dn(x.date);
+  return '<div class="nx"' + (d < today ? ' style="opacity:.5"' : '') + '><div class="d">' + pad(dt(d).getUTCDate()) + ' ' + MON[dt(d).getUTCMonth()] + '<small>' + WD[wday(d)] + ' &middot; ' + inDays(d) + '</small></div><div><h4>' + esc(x.title) + '</h4><p>' + esc(x.detail) + '</p></div><div class="st">' + nxStatus(x.status) + '</div></div>';
+}).join(''));
+const rwDays = {}; A.runways.forEach(r => { (rwDays[r.date] = rwDays[r.date] || []).push(r); });
+set('runways', Object.keys(rwDays).sort().map(k => { const d = dn(k); return '<div><div class="day">' + WD[wday(d)] + ' ' + dt(d).getUTCDate() + ' ' + MON[dt(d).getUTCMonth()] + '<small>' + inDays(d) + '</small></div>' + rwDays[k].map(r => '<div class="show"><b>' + esc(r.time) + '</b>' + esc(r.name) + '</div>').join('') + '</div>'; }).join(''));
+
+/* ---------- notes ---------- */
+const notes = [
+  '<b>Sources.</b> Meta: the AFF 2027 ticketing campaigns (lead gen, retargeting and any other AFF 2027 campaign as it starts). The profile visits campaign isn’t included, and AFBE is shown on its own. Google: the Ad Grants account, PAFF_ campaigns this season and the whole account last season.',
+  '<b>Last season baseline.</b> Meta is the whole account (' + $0(mLf.spend) + ', ' + n0(mLf.purch) + ' orders, ' + $0(mLf.value) + ' value, 14/11/2025 to 28/02/2026). Google is the whole Grant account (US$' + nf(gLf.costUSD, 2) + ').',
+  '<b>Alignment.</b> Seasons line up by days before the first Premium Runway night: Mon 1 Mar 2027 and Mon 23 Feb 2026, ' + OFF + ' days apart, so weekdays match. "Same point" means up to and including ' + ddy(lyToday) + ' last season.',
+  '<b>Purchases and orders.</b> Meta purchases are Ticketmaster order events on the default 7-day click, 1-day view window. One order can hold several tickets, so these are orders, not seats. Platform numbers will differ from Ticketmaster’s own sales and from GA4.',
+  '<b>Leads.</b> Meta instant form submissions. Cost per lead uses lead gen campaign spend only.',
+  '<b>Google.</b> Reports in US dollars on Perth time. Converted to AUD at ' + C.fxAudUsd + ' (' + esc(C.fxSource) + '), one fixed rate for both seasons. Last season’s conversions were Buy Ticket clicks (GA4), so there’s no purchase comparison until the Ticket Purchase (Ticketmaster) action records sales.',
+  '<b>Plan.</b> PAFF 2027 Digital Advertising Plan (revised v3). Daily rates were read off the deck’s chart where the table gives a range, and each phase adds up to the table’s total. The ' + $0(C.afbeMetaBudget) + ' AFBE Meta budget sits outside the ' + $0(budget) + ' ticketing plan. TikTok and LinkedIn aren’t in this dashboard.',
+  '<b>Freshness.</b> Data to ' + ddy(today) + (A.meta.partialDay ? ', which was still in progress at the last update, so today’s figures are partial.' : '.') + ' The numbers update at 7am and 1pm Melbourne time, and when someone presses Refresh data (at most once every 30 minutes). Platform figures can still move for a few days as late conversions come in.'
+];
+set('notes-body', notes.map(p => '<p>' + p + '</p>').join(''));
+
+/* ---------- resize ---------- */
+let rt; const widths = new Map();
+const ro = new ResizeObserver(entries => {
+  let changed = false;
+  entries.forEach(en => { const w = Math.round(en.contentRect.width); if (widths.get(en.target) !== w) { if (widths.has(en.target)) changed = true; widths.set(en.target, w); } });
+  if (changed) { clearTimeout(rt); rt = setTimeout(() => Object.values(renderers).forEach(f => f()), 120); }
+});
+Object.keys(renderers).forEach(id => ro.observe(document.getElementById(id)));
+}
+</script>
+<script>
+(function(){
+"use strict";
+var FEED = 'https://script.google.com/macros/s/AKfycbw_4ZZGPweX4gH9ncbsnoToYA4DIGf9lAy77A5m9GyHoEQF3iPrxek0i4IOtAWG1V5V/exec';
+var btn = document.getElementById('refresh-btn'), msg = document.getElementById('rmsg');
+var pollTimer = null, hideTimer = null, lastRefreshed = null;
+function say(title, text, sticky) {
+  msg.innerHTML = '<b>' + title + '</b>' + text; msg.style.display = 'block';
+  clearTimeout(hideTimer);
+  if (!sticky) hideTimer = setTimeout(function(){ msg.style.display = 'none'; }, 10000);
+}
+function ready() { btn.disabled = false; btn.textContent = 'Refresh data'; }
+function getFeed() {
+  return fetch(FEED + '?t=' + Date.now(), { cache: 'no-store' }).then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+}
+function updating() {
+  btn.disabled = true; btn.textContent = 'Updating…';
+  say('Updating', 'Pulling the latest numbers from Meta and Google. This usually takes a few minutes, and the page reloads by itself when it’s done.', true);
+  clearInterval(pollTimer);
+  pollTimer = setInterval(function(){
+    getFeed().then(function(d){
+      if (d.meta && d.meta.refreshed && d.meta.refreshed !== lastRefreshed) { clearInterval(pollTimer); location.reload(); return; }
+      if (!(d.refresh && d.refresh.updating)) {
+        clearInterval(pollTimer); ready();
+        say('The update didn’t finish', 'The numbers shown are from the last update. Try again in a few minutes.');
+      }
+    }).catch(function(){});
+  }, 30000);
+}
+btn.addEventListener('click', function(){
+  btn.disabled = true; btn.textContent = 'Requesting…';
+  fetch(FEED, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: 'refresh' })
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if (d.started || (d.refresh && d.refresh.updating)) { updating(); return; }
+      ready();
+      if (d.reason === 'fresh') say('Already up to date', 'The numbers were updated less than 30 minutes ago.');
+      else if (d.reason === 'recent' || d.reason === 'busy') say('Update already requested', 'Someone asked for an update in the last 30 minutes. Reload the page in a few minutes.');
+      else if (d.reason === 'limit') say('Daily limit reached', 'The numbers still update by themselves at 7am and 1pm Melbourne time.');
+      else say('Couldn’t start an update', 'Try again in a few minutes.');
+    })
+    .catch(function(){ ready(); say('Couldn’t start an update', 'Check your connection and try again.'); });
+});
+getFeed().then(function(live){
+  if (!live || !live.ok) throw new Error('No data yet');
+  var S = window.AFF_STATIC;
+  window.AFF = {
+    meta: live.meta, config: Object.assign({}, S.config, live.config), plan: S.plan, timeline: S.timeline, runways: S.runways,
+    metaTY: live.metaTY, googleTY: live.googleTY, metaLY: S.metaLY, googleLY: S.googleLY, afbe: live.afbe
+  };
+  lastRefreshed = live.meta.refreshed;
+  document.getElementById('loading').style.display = 'none';
+  renderAll();
+  ready();
+  if (live.refresh && live.refresh.updating) updating();
+}).catch(function(e){
+  console.error(e);
+  document.getElementById('loading').style.display = 'none';
+  document.getElementById('err').style.display = 'block';
+});
+})();
+</script>
+</body>
+</html>
