@@ -232,6 +232,7 @@ button.refresh:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
       <a href="#overview">Overview</a>
       <a href="#budget">Budget</a>
       <a href="#meta">Meta</a>
+      <a href="#frontrow">Front Row</a>
       <a href="#google">Google</a>
       <a href="#yoy">Year on year</a>
       <a href="#timeline">Timeline</a>
@@ -262,7 +263,7 @@ button.refresh:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
   </div></section>
 
   <section class="sec" id="budget"><div class="wrap">
-    <div class="sec-head"><h2>Budget</h2><p class="sec-sub">Meta spend on the AFF 2027 campaigns against the $43,000 ticketing plan. AFBE ($750) is tracked on its own below. The Google Grant isn't a budget: it's grant money capped at US$329 a day.</p></div>
+    <div class="sec-head"><h2>Budget</h2><p class="sec-sub">Meta spend on the AFF 2027 campaigns against the $43,000 ticketing plan. AFBE ($750) is tracked on its own below, and Front Row with PayPal ($20,000) has its own section. The Google Grant isn't a budget: it's grant money capped at US$329 a day.</p></div>
     <div class="tiles" id="bud-tiles" style="--n:5"></div>
     <div class="block">
       <div class="chart-head">
@@ -284,13 +285,26 @@ button.refresh:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
   </div></section>
 
   <section class="sec" id="meta"><div class="wrap">
-    <div class="sec-head"><h2>Meta</h2><p class="sec-sub">The AFF 2027 ticketing campaigns. The profile visits campaign isn't included. Purchases are Ticketmaster orders on the default 7-day click, 1-day view window.</p></div>
+    <div class="sec-head"><h2>Meta</h2><p class="sec-sub">The AFF 2027 ticketing campaigns. The profile visits campaign isn't included. Purchases are Ticketmaster orders on the default 7-day click, 1-day view window. Front Row with PayPal has its own section below, and shows here only in the Ads table.</p></div>
     <h3>Campaigns</h3>
     <div class="tw" id="meta-camps"></div>
     <div class="block">
-      <h3>Lead gen ad sets</h3>
+      <h3>Ad sets</h3>
       <div class="tw" id="meta-adsets"></div>
       <p class="note" id="adset-note"></p>
+    </div>
+    <div class="block">
+      <h3>Victoria and interstate</h3>
+      <div class="tw" id="meta-geo"></div>
+      <p class="note" id="geo-note"></p>
+    </div>
+    <div class="block">
+      <div class="chart-head">
+        <h3>Ads</h3>
+        <div class="controls"><div class="seg" data-seg="adsGroup"><button data-v="all" class="on">All</button><button data-v="ts">Ticket sales</button><button data-v="lg">Lead gen</button><button data-v="fr">Front Row</button></div></div>
+      </div>
+      <div class="tw" id="meta-ads"></div>
+      <p class="note" id="ads-note"></p>
     </div>
     <div class="block">
       <div class="chart-head">
@@ -303,6 +317,27 @@ button.refresh:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
       <div id="meta-daily-note"></div>
       <div class="chart" id="ch-meta"></div>
       <details class="tbl"><summary>Table view</summary><div id="ch-meta-tbl"></div></details>
+    </div>
+  </div></section>
+
+  <section class="sec" id="frontrow"><div class="wrap">
+    <div class="sec-head"><h2>Front Row with PayPal</h2><p class="sec-sub" id="fr-sub"></p></div>
+    <div id="fr-empty"></div>
+    <div class="tiles" id="fr-tiles" style="--n:5"></div>
+    <div class="block">
+      <h3>Cumulative Front Row spend against plan</h3>
+      <div class="chart" id="ch-fr"></div>
+      <details class="tbl"><summary>Table view</summary><div id="ch-fr-tbl"></div></details>
+    </div>
+    <div class="block">
+      <h3>Phases</h3>
+      <div class="tw" id="fr-phases"></div>
+      <p class="note" id="fr-phase-note"></p>
+    </div>
+    <div class="block">
+      <h3>Melbourne and Sydney</h3>
+      <div class="tw" id="fr-split"></div>
+      <p class="note" id="fr-split-note"></p>
     </div>
   </div></section>
 
@@ -341,7 +376,7 @@ button.refresh:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
     <div class="block">
       <h3>ROAS by phase</h3>
       <div class="tw" id="roas-table"></div>
-      <p class="note">Last season's ROAS by window is as quoted in the plan deck. This season's is Meta purchase value over Meta spend for the phase dates.</p>
+      <p class="note">Last season's ROAS by window is as quoted in the plan deck. This season's is Meta purchase value over Meta spend for the phase dates, across every campaign here, Front Row included.</p>
     </div>
   </div></section>
 
@@ -424,7 +459,13 @@ const ICON = {
 const status = (k, label) => '<span class="status">' + (ICON[k] || ICON.neutral) + '<span>' + esc(label) + '</span></span>';
 
 /* ---------- data ---------- */
-const mTY = A.metaTY.daily.map(r => ({ d: dn(r[0]), k: r[1], spend: r[2], impr: r[3], clicks: r[4], link: r[5], lpv: r[6], leads: r[7], purch: r[8], value: r[9] }));
+// Front Row with PayPal is a separate $20k campaign: kept out of the $43k ticketing figures (mTY),
+// included in the all-AFF totals (mAll) used by the Overview and Year on year.
+const isFR = c => /front row/i.test((c && c.name) || '');
+const FRK = new Set(C.metaCampaigns.filter(isFR).map(c => c.key));
+const campName = k => (C.metaCampaigns.find(c => c.key === k) || {}).name || k;
+const mAll = A.metaTY.daily.map(r => ({ d: dn(r[0]), k: r[1], spend: r[2], impr: r[3], clicks: r[4], link: r[5], lpv: r[6], leads: r[7], purch: r[8], value: r[9] }));
+const mTY = mAll.filter(r => !FRK.has(r.k)), frTY = mAll.filter(r => FRK.has(r.k));
 const mLY = A.metaLY.daily.map(r => ({ d: dn(r[0]), spend: r[1], impr: r[2], clicks: r[3], link: r[4], lpv: r[5], leads: 0, purch: r[6], value: r[7] }));
 const gTY = A.googleTY.daily.map(r => ({ d: dn(r[0]), k: r[1], costUSD: r[2], cost: r[2] * fx, impr: r[3], clicks: r[4], btc: r[5], purch: r[6], value: r[7] * fx }));
 const gLY = A.googleLY.daily.map(r => ({ d: dn(r[0]), costUSD: r[1], cost: r[1] * fx, impr: r[2], clicks: r[3], btc: r[4], purch: 0, value: 0 }));
@@ -441,6 +482,8 @@ const mLp = agg(mLY, r => r.d <= lyToday), gLp = agg(gLY, r => r.d <= lyToday);
 const mLf = agg(mLY), gLf = agg(gLY);
 const mFull = agg(mTY, r => r.d <= lastFull);
 const lgT = agg(mTY, r => r.k === 'leadgen' && r.d <= today);
+const mAllT = agg(mAll, r => r.d <= today), frT = agg(frTY, r => r.d <= today);
+const tkTot = A.metaTY.ticketTotal || A.metaTY.total;
 
 /* ---------- plan ---------- */
 const segs = P.segments.map(s => ({ a: dn(s.from), b: dn(s.to), v: s.perDay, lg: !!s.label }));
@@ -538,15 +581,16 @@ set('hero-now', nowHtml);
 /* ---------- overview ---------- */
 const lyAt = 'last season at day −' + daysTo + ' (' + ddy(lyToday) + ')';
 set('ov-sub', 'Season to date, compared with ' + lyAt + '. Weekdays line up, so a Monday is compared with a Monday.' +
-  (A.meta.partialDay ? ' Today (' + dd(today) + ') is still filling in, so these comparisons run slightly low until the day is complete.' : ''));
-const spendTY = mT.spend + gT.cost, spendLY = mLp.spend + gLp.cost;
-const ordersTY = mT.purch + gT.purch, valueTY = mT.value + gT.value;
-const roasTY = div(mT.value, mT.spend), roasLY = div(mLp.value, mLp.spend);
+  (A.meta.partialDay ? ' Today (' + dd(today) + ') is still filling in, so these comparisons run slightly low until the day is complete.' : '') +
+  (FRK.size ? ' Meta figures here include Front Row with PayPal. Meta budget used is the $43,000 ticketing plan only.' : ''));
+const spendTY = mAllT.spend + gT.cost, spendLY = mLp.spend + gLp.cost;
+const ordersTY = mAllT.purch + gT.purch, valueTY = mAllT.value + gT.value;
+const roasTY = div(mAllT.value, mAllT.spend), roasLY = div(mLp.value, mLp.spend);
 const cplTY = div(lgT.spend, lgT.leads);
 const planToday = planCum(today);
 set('ov-tiles', [
-  tile('Ad spend', $0(spendTY), 'Meta ' + $0(mT.spend) + ' &middot; Google ' + $0(gT.cost), delta(spendTY, spendLY, 0) + ' vs ' + $0(spendLY)),
-  tile('Ticket orders', n0(ordersTY), 'Meta ' + n0(mT.purch) + ' &middot; Google ' + n0(gT.purch), delta(ordersTY, mLp.purch, 1) + ' vs ' + n0(mLp.purch) + ' (Meta only last season)'),
+  tile('Ad spend', $0(spendTY), 'Meta ' + $0(mAllT.spend) + (frT.spend > 0 ? ' (Front Row ' + $0(frT.spend) + ', ' + pc(frT.spend / mAllT.spend) + ')' : '') + ' &middot; Google ' + $0(gT.cost), delta(spendTY, spendLY, 0) + ' vs ' + $0(spendLY)),
+  tile('Ticket orders', n0(ordersTY), 'Meta ' + n0(mAllT.purch) + ' &middot; Google ' + n0(gT.purch), delta(ordersTY, mLp.purch, 1) + ' vs ' + n0(mLp.purch) + ' (Meta only last season)'),
   tile('Ticket value', $0(valueTY), 'Purchase value, both platforms', delta(valueTY, mLp.value, 1) + ' vs ' + $0(mLp.value)),
   tile('Meta ROAS', or(roasTY, rx), 'Meta purchase value / Meta spend', delta(roasTY, roasLY, 1) + ' vs ' + or(roasLY, rx)),
   tile('Leads', n0(mT.leads), or(cplTY, $2) + ' per lead', 'No lead gen campaign last season'),
@@ -562,7 +606,7 @@ const ydaySpend = agg(mTY, r => r.d === lastFull).spend;
 set('bud-tiles', [
   tile('Meta spent', $0(mT.spend), pc(mT.spend / budget) + ' of ' + $0(budget) + ' to ' + dd(today)),
   tile('Plan to date', $0(planFull), '1 Dec to ' + dShort(lastFull) + ' (last full day)'),
-  tile('Pacing', or(paceAll, pc), $0(mFull.spend) + ' spent to ' + dShort(lastFull), paceStatus(paceAll)),
+  tile('Spend vs plan', or(paceAll, pc), 'of planned spend to the end of ' + (A.meta.partialDay ? 'yesterday (' + dShort(lastFull) + ')' : dShort(lastFull)) + ': ' + $0(mFull.spend) + ' of ' + $0(planFull), paceStatus(paceAll)),
   tile('Remaining', $0(remaining), daysLeft + ' days left, ' + $0(remaining / Math.max(1, daysLeft)) + ' a day on average'),
   tile('Plan today', $0(planDay(today, 'all')) + '<small style="font-size:.45em;font-weight:700"> /day</small>', 'Yesterday’s actual: ' + $0(ydaySpend))
 ].join(''));
@@ -615,14 +659,14 @@ const phRows = phases.map(p => {
 });
 const phTot = Object.values(phAct).reduce((a, b) => a + b, 0);
 phRows.push({ cls: 'total', cells: ['', 'Total', dShort(sTY) + ' to ' + dShort(eTY), '', $0(phases.reduce((t, p) => t + p.total, 0)), $0(planFull), $2(phTot), paceStatus(paceAll), '', ''] });
-set('phase-table', table(['#', 'Phase', 'Dates', 'Plan per day', 'Plan', 'Plan to ' + dd(lastFull), 'Actual', 'Pacing to ' + dd(lastFull), 'Status', 'What runs'], phRows, { left: [0, 1, 2, 3, 8, 9], wrap: [9] }));
-set('phase-note', lgNote + 'Pacing compares spend with plan up to the last full day (' + dd(lastFull) + '), so today’s part-day doesn’t drag it down. On pace means 90% to 110% of plan.');
+set('phase-table', table(['#', 'Phase', 'Dates', 'Plan per day', 'Plan', 'Plan to ' + dd(lastFull), 'Actual', 'Spend vs plan to ' + dd(lastFull), 'Status', 'What runs'], phRows, { left: [0, 1, 2, 3, 8, 9], wrap: [9] }));
+set('phase-note', lgNote + 'Spend vs plan is actual spend as a share of planned spend, up to the last full day (' + dd(lastFull) + '), so today’s part-day doesn’t drag it down. On pace means 90% to 110% of plan.');
 
 const afbeSpend = (A.afbe && A.afbe.spend) || 0, afbeCamps = (A.afbe && A.afbe.campaigns) || 0;
 set('afbe', '<h3>AFBE (business event), Meta</h3><div class="t-val">' + $0(afbeSpend) + '</div><div class="t-sub">of ' + $0(C.afbeMetaBudget) + ' Meta (plus ' + $0(750) + ' LinkedIn, not tracked here)</div>' +
   meter(afbeSpend, C.afbeMetaBudget, null) + '<div class="meter-key"><span>' + (afbeCamps ? afbeCamps + (afbeCamps === 1 ? ' campaign' : ' campaigns') : 'No AFBE campaign yet') + '</span><span>' +
   (afbeSpend > 0 ? status('good', 'Spending') : status('neutral', 'No spend yet')) + '</span></div>' +
-  '<p class="note">Spend to date on Meta campaigns with AFBE in the name. The end date isn’t in the plan, so pacing isn’t shown.</p>');
+  '<p class="note">Spend to date on Meta campaigns with AFBE in the name. The end date isn’t in the plan, so spend vs plan isn’t shown.</p>');
 
 const mStart = (() => { const x = dt(today); return Date.UTC(x.getUTCFullYear(), x.getUTCMonth(), 1) / DAY; })();
 const gMtd = agg(gTY, r => r.d >= mStart && r.d <= today).costUSD;
@@ -638,23 +682,78 @@ function metaCells(t, reach, freq) {
     or(div(t.spend, t.link), $2, ''), n0(t.lpv), n0(t.leads), or(div(t.spend, t.leads), $2, ''), n0(t.purch), $0(t.value), or(div(t.value, t.spend), rx, ''), or(div(t.spend, t.purch), $2, '')];
 }
 const metaHead = ['Campaign', 'Status', 'Spend', 'Impr.', 'Reach', 'Freq.', 'CPM', 'Link clicks', 'Link CTR', 'CPC (link)', 'LPV', 'Leads', 'CPL', 'Orders', 'Value', 'ROAS', 'Cost per order'];
-const ROLE = { leadgen: 'Lead gen', retarget: 'Retargeting' };
-const camRows = C.metaCampaigns.map(c => {
+const ROLE = { leadgen: 'Lead gen', retarget: 'Retargeting', prospect: 'Prospecting' };
+const camRows = C.metaCampaigns.filter(c => !isFR(c)).map(c => {
   const t = agg(mTY, r => r.k === c.key && r.d <= today);
   const recent = agg(mTY, r => r.k === c.key && r.d >= today - 1 && r.d <= today).spend > 0;
   const ct = (A.metaTY.campaignTotals || {})[c.key] || {};
   return { cells: ['<b>' + esc(c.name) + '</b><small>' + esc(ROLE[c.key] || 'Campaign') + '</small>', recent ? status('good', 'Spending') : status('neutral', 'No spend yet')].concat(metaCells(t, ct.reach || null, ct.frequency || null)) };
 });
-camRows.push({ cls: 'total', cells: ['Total', ''].concat(metaCells(mT, A.metaTY.total.reach, A.metaTY.total.frequency)) });
+camRows.push({ cls: 'total', cells: ['Total', ''].concat(metaCells(mT, tkTot.reach, tkTot.frequency)) });
 set('meta-camps', table(metaHead, camRows, { left: [0, 1] }));
 
-const adsHead = ['Ad set', 'Spend', 'Share', 'Impr.', 'Reach', 'Freq.', 'CPM', 'Link clicks', 'Link CTR', 'LPV', 'Leads', 'CPL', 'Lead rate'];
-const adsTot = A.metaTY.adsets.reduce((t, a) => t + a.spend, 0);
-set('meta-adsets', table(adsHead, A.metaTY.adsets.map(a => ({ cells: [
-  '<b>' + esc(a.geo) + '</b><small>' + esc(a.name) + '</small>', $2(a.spend), or(div(a.spend, adsTot), pc), n0(a.impressions), n0(a.reach), or(div(a.impressions, a.reach), v => nf(v, 2)),
-  or(div(a.spend * 1000, a.impressions), $2), n0(a.linkClicks), or(div(a.linkClicks, a.impressions), pc), n0(a.lpv), n0(a.leads), or(div(a.spend, a.leads), $2), or(div(a.leads, a.clicks), pc)
-] })), { left: [0] }));
-set('adset-note', 'Lead rate is leads over all clicks, since instant forms open without a link click. Ad set reach is season to date and can’t be added across ad sets.');
+// ad sets and ads come season to date from the feed; campaign is the campaign key
+const tkSets = (A.metaTY.adsets || []).filter(a => !FRK.has(a.campaign));
+const frSets = (A.metaTY.adsets || []).filter(a => FRK.has(a.campaign));
+const isLG = k => k === 'leadgen' || /lead gen/i.test(campName(k));
+const sumOf = list => list.reduce((t, a) => { ['spend', 'impressions', 'clicks', 'linkClicks', 'lpv', 'leads', 'purchases', 'value'].forEach(f => t[f] += (a[f] || 0)); return t; },
+  { spend: 0, impressions: 0, clicks: 0, linkClicks: 0, lpv: 0, leads: 0, purchases: 0, value: 0 });
+const adsHead = ['Ad set', 'Spend', 'Share', 'Impr.', 'Reach', 'Freq.', 'Link clicks', 'Link CTR', 'LPV', 'Leads', 'CPL', 'Orders', 'Value', 'ROAS', 'Cost per order'];
+const adsTot = tkSets.reduce((t, a) => t + a.spend, 0);
+const setRows = [];
+[...new Set(tkSets.map(a => a.campaign))].forEach(k => {
+  setRows.push({ group: esc(campName(k)) });
+  tkSets.filter(a => a.campaign === k).forEach(a => setRows.push({ cells: [
+    '<b>' + esc(a.geo || 'All locations') + '</b><small>' + esc(a.name) + '</small>', $2(a.spend), or(div(a.spend, adsTot), pc), n0(a.impressions), n0(a.reach), or(div(a.impressions, a.reach), v => nf(v, 2)),
+    n0(a.linkClicks), or(div(a.linkClicks, a.impressions), pc), n0(a.lpv), a.leads ? n0(a.leads) : '', or(div(a.spend, a.leads), $2, ''), n0(a.purchases), $0(a.value), or(div(a.value, a.spend), rx, ''), or(div(a.spend, a.purchases), $2, '')
+  ] }));
+});
+set('meta-adsets', tkSets.length ? table(adsHead, setRows, { left: [0] }) : '<div class="empty-note">' + ICON.neutral + '<span>No ad set has spent yet.</span></div>');
+set('adset-note', 'Season to date. Share is of ticketing ad set spend. Ad set reach can’t be added across ad sets, since one person can see more than one.');
+
+// Victoria and interstate: only ad sets that target one location can be split
+const GEOS = [['Victoria', 'Victoria'], ['Interstate', 'Interstate'], ['', 'Not split by state']];
+function geoTable() {
+  const head = ['State', 'Spend', 'Share', 'Link clicks', 'LPV', 'Cost per LPV', 'Leads', 'CPL', 'Orders', 'Value', 'ROAS', 'Cost per order'];
+  const rows = [];
+  [['Ticket sales campaigns', a => !isLG(a.campaign)], ['Lead gen', a => isLG(a.campaign)]].forEach(([label, pred]) => {
+    const list = tkSets.filter(pred), tot = sumOf(list);
+    if (!tot.spend) return;
+    rows.push({ group: label });
+    const line = (name, t, cls) => ({ cls: cls, cells: [name, $2(t.spend), or(div(t.spend, tot.spend), pc), n0(t.linkClicks), n0(t.lpv), or(div(t.spend, t.lpv), $2, ''),
+      t.leads ? n0(t.leads) : '', or(div(t.spend, t.leads), $2, ''), n0(t.purchases), $0(t.value), or(div(t.value, t.spend), rx, ''), or(div(t.spend, t.purchases), $2, '')] });
+    GEOS.forEach(([g, name]) => {
+      const sub = list.filter(a => (a.geo === 'Victoria' || a.geo === 'Interstate' ? a.geo : '') === g);
+      if (!sub.length) return;
+      rows.push(line('<b>' + name + '</b>' + (g ? '' : '<small>' + esc(sub.map(a => a.name).join(', ')) + '</small>'), sumOf(sub)));
+    });
+    rows.push(line('Total', tot, 'total'));
+  });
+  return rows.length ? table(head, rows, { left: [0] }) : '<div class="empty-note">' + ICON.neutral + '<span>No ad set has spent yet.</span></div>';
+}
+set('meta-geo', geoTable());
+set('geo-note', 'Season to date, ticketing campaigns only. Meta doesn’t report website purchases by location, so state ROAS can only come from ad sets that target one location, as the Victoria and interstate ad sets do. Ad sets that cover every location, such as retargeting, can’t be split and show as not split by state.');
+
+// ads
+state.adsGroup = 'all';
+const adGroup = a => FRK.has(a.campaign) ? 'fr' : (isLG(a.campaign) ? 'lg' : 'ts');
+const AD_TOP = 15;
+function renderAds() {
+  const all = A.metaTY.ads || [];
+  const list = all.filter(a => state.adsGroup === 'all' || adGroup(a) === state.adsGroup).sort((a, b) => b.spend - a.spend);
+  if (!list.length) { set('meta-ads', '<div class="empty-note">' + ICON.neutral + '<span>' + (all.length ? 'No ad in this group has spent yet.' : 'No ad figures yet. They arrive with the next update.') + '</span></div>'); return; }
+  const head = ['Ad', 'Spend', 'Impr.', 'Link clicks', 'Link CTR', 'LPV', 'Leads', 'Orders', 'Value', 'ROAS', 'Cost per order'];
+  const row = a => ({ cells: ['<b>' + esc(a.name) + '</b><small>' + esc(campName(a.campaign).replace(/^AFF 2027 - /, '')) + ' &middot; ' + esc(a.adset) + '</small>', $2(a.spend), n0(a.impressions),
+    n0(a.linkClicks), or(div(a.linkClicks, a.impressions), pc, ''), n0(a.lpv), a.leads ? n0(a.leads) : '', n0(a.purchases), $0(a.value), or(div(a.value, a.spend), rx, ''), or(div(a.spend, a.purchases), $2, '')] });
+  const tot = sumOf(list);
+  const totRow = { cls: 'total', cells: ['Total, ' + list.length + (list.length === 1 ? ' ad' : ' ads'), $2(tot.spend), n0(tot.impressions), n0(tot.linkClicks), or(div(tot.linkClicks, tot.impressions), pc, ''), n0(tot.lpv),
+    tot.leads ? n0(tot.leads) : '', n0(tot.purchases), $0(tot.value), or(div(tot.value, tot.spend), rx, ''), or(div(tot.spend, tot.purchases), $2, '')] };
+  let h = table(head, list.slice(0, AD_TOP).map(row).concat(list.length <= AD_TOP ? [totRow] : []), { left: [0] });
+  if (list.length > AD_TOP) h += '<details class="tbl"><summary>Show the other ' + (list.length - AD_TOP) + ' ads</summary>' + table(head, list.slice(AD_TOP).map(row).concat([totRow]), { left: [0] }) + '</details>';
+  set('meta-ads', h);
+}
+renderAds();
+set('ads-note', 'Season to date, every ad that has spent, highest spend first. Orders and value are Meta-attributed Ticketmaster purchases. Front Row with PayPal ads sit under their own filter.');
 
 const META_M = {
   spend: { label: 'Spend', fmt: $2, ax: $ax, minMax: 50 },
@@ -691,6 +790,78 @@ function metaNote() {
   document.getElementById('meta-daily-title').textContent = 'Daily ' + m.label.toLowerCase();
   set('meta-daily-note', m.noLY ? '<div class="empty-note">' + ICON.neutral + '<span>Last season had no lead gen campaign, so there’s no grey line for leads.</span></div>' : '');
 }
+
+/* ---------- front row with paypal ---------- */
+// Plan from the paid social brief (09/12/2026) and the ad sets' lifetime budgets. MP = Melbourne prospecting, MR = Melbourne
+// retargeting, SP / SR = Sydney. The brief's launch phase starts 8 Dec; the campaign was built to start 10 Dec.
+const FRP = { budget: 20000, start: '2026-12-10', end: '2027-02-21', phases: [
+  { n: 'P1', name: 'Launch', from: '2026-12-10', to: '2026-12-20', total: 8000, seg: { MP: 6400, SP: 1600 }, what: 'Prospecting only, Melbourne and Sydney.' },
+  { n: 'P2', name: 'Holiday', from: '2026-12-21', to: '2027-01-10', total: 3000, seg: { MP: 800, MR: 1600, SP: 200, SR: 400 }, what: 'Weighted to retargeting over the break.' },
+  { n: 'P3', name: 'Mid', from: '2027-01-11', to: '2027-02-07', total: 4000, seg: { MP: 1900, MR: 1300, SP: 500, SR: 300 }, what: 'Prospecting and retargeting.' },
+  { n: 'P4', name: 'Final', from: '2027-02-08', to: '2027-02-21', total: 5000, seg: { MP: 2000, MR: 2000, SP: 500, SR: 500 }, what: 'Final push to 21 Feb, 11:59pm.' }
+] };
+const frPh = FRP.phases.map(p => Object.assign({}, p, { a: dn(p.from), b: dn(p.to) }));
+const frA = dn(FRP.start), frB = dn(FRP.end);
+const frPlanDay = d => frPh.reduce((t, p) => t + (d >= p.a && d <= p.b ? p.total / (p.b - p.a + 1) : 0), 0);
+const frPlanTo = d => { let t = 0; for (let x = frA; x <= Math.min(d, frB); x++) t += frPlanDay(x); return t; };
+const frFull = agg(frTY, r => r.d <= lastFull);
+const frPlanFull = frPlanTo(lastFull);
+const frPace = frPlanFull > 0 ? frFull.spend / frPlanFull : null;
+const frCt = FRK.size ? ((A.metaTY.campaignTotals || {})[[...FRK][0]] || {}) : {};
+set('fr-sub', 'A separate ' + $0(FRP.budget) + ' Meta campaign selling Premium Runway tickets paid with PayPal, in Melbourne and Sydney, ' + dShort(frA) + ' 2026 to ' + dShort(frB) + ' 2027. ' +
+  'It sits outside the ' + $0(budget) + ' ticketing plan, so the Budget and Meta sections leave it out. The Overview and Year on year totals include it.');
+if (!FRK.size) {
+  set('fr-empty', '<div class="empty-note">' + ICON.neutral + '<span>The Front Row with PayPal campaign hasn’t shown up in the data yet.</span></div>');
+} else if (!frT.spend) {
+  set('fr-empty', '<div class="empty-note">' + ICON.neutral + '<span>No Front Row spend yet. Figures fill in from the first day the ad sets run.</span></div>');
+}
+set('fr-tiles', [
+  tile('Spent', $0(frT.spend), pc(frT.spend / FRP.budget) + ' of ' + $0(FRP.budget), 'Plan to ' + dd(lastFull) + ': ' + $0(frPlanFull) + ' (dashed mark)', meter(frT.spend, FRP.budget, frPlanFull)),
+  tile('Spend vs plan', or(frPace, pc), 'to the end of ' + (A.meta.partialDay ? 'yesterday (' + dShort(lastFull) + ')' : dShort(lastFull)) + ': ' + $0(frFull.spend) + ' of ' + $0(frPlanFull), paceStatus(frPace)),
+  tile('Frequency', frCt.frequency ? nf(frCt.frequency, 2) : 'n/a', 'Reach ' + (frCt.reach ? n0(frCt.reach) : 'n/a') + ', season to date'),
+  tile('Landing page views', n0(frT.lpv), n0(frT.link) + ' link clicks &middot; ' + or(div(frT.spend, frT.lpv), $2) + ' per view'),
+  tile('Ticket orders', n0(frT.purch), $0(frT.value) + ' value &middot; ROAS ' + or(div(frT.value, frT.spend), rx), 'All tickets, not only PayPal')
+].join(''));
+function frBuild() {
+  const xs = []; for (let x = frA; x <= frB; x++) xs.push(x);
+  const sp = byDay(frTY, 'spend'); let c = 0, pcum = 0; const act = [], plan = [];
+  xs.forEach(x => { pcum += frPlanDay(x); plan.push(pcum); if (x <= today) { c += sp.get(x) || 0; act.push(c); } else act.push(null); });
+  const mk = [{ d: today, label: 'Today', strong: true }].concat(frPh.slice(1).map(p => ({ d: p.a, label: p.n + ' ' + p.name })));
+  return {
+    title: 'Cumulative Front Row spend against plan', xs: xs, height: 260,
+    series: [
+      { name: 'Plan', kind: 'line', dash: true, color: '#8a8a8a', values: plan, endLabel: v => 'Plan ' + $0(v) },
+      { name: 'Actual', kind: 'line', color: '#202020', values: act, endLabel: v => 'Actual ' + $0(v) }
+    ],
+    yFmt: $ax, tipFmt: $0, xText: x => dLong(x), xSub: x => { const p = frPh.find(q => x >= q.a && x <= q.b); return p ? p.n + ' ' + p.name : ''; },
+    xTick: dateTick(xs), markers: mk.map(m => ({ i: m.d - xs[0], label: m.label, strong: m.strong })).filter(m => m.i >= 0 && m.i < xs.length), minMax: 100
+  };
+}
+const frPhRows = frPh.map(p => {
+  const st = today > p.b ? 'Done' : today >= p.a ? 'Live' : 'Upcoming';
+  const ptd = lastFull >= p.a ? p.total * (Math.min(lastFull, p.b) - p.a + 1) / (p.b - p.a + 1) : 0;
+  const act = agg(frTY, r => r.d >= p.a && r.d <= p.b && r.d <= today), actF = agg(frTY, r => r.d >= p.a && r.d <= Math.min(p.b, lastFull)).spend;
+  return { cls: st === 'Live' ? 'live' : (st === 'Done' ? '' : 'dim'), cells: ['<b>' + p.n + '</b>', esc(p.name), dShort(p.a) + ' to ' + dShort(p.b), $0(p.total), $0(p.total / (p.b - p.a + 1)),
+    ptd ? $0(ptd) : '', st === 'Upcoming' ? '' : $2(act.spend), st === 'Upcoming' ? '' : paceStatus(ptd > 0 ? actF / ptd : null),
+    st === 'Upcoming' ? '' : n0(act.lpv), st === 'Upcoming' ? '' : n0(act.purch), st === 'Upcoming' ? '' : or(div(act.value, act.spend), rx, ''),
+    st === 'Live' ? status('good', 'Live') : (st === 'Done' ? status('neutral', 'Done') : 'Upcoming'), esc(p.what)] };
+});
+frPhRows.push({ cls: 'total', cells: ['', 'Total', dShort(frA) + ' to ' + dShort(frB), $0(FRP.budget), '', $0(frPlanFull), $2(frT.spend), paceStatus(frPace), n0(frT.lpv), n0(frT.purch), or(div(frT.value, frT.spend), rx, ''), '', ''] });
+set('fr-phases', table(['#', 'Phase', 'Dates', 'Budget', 'Per day', 'Plan to ' + dd(lastFull), 'Actual', 'Spend vs plan', 'LPV', 'Orders', 'ROAS', 'Status', 'What runs'], frPhRows, { left: [0, 1, 2, 11, 12], wrap: [12] }));
+set('fr-phase-note', 'Each phase’s budget is spread evenly across its days, and spend vs plan runs to the last full day (' + dd(lastFull) + '). On pace means 90% to 110% of plan.');
+const FR_SEGS = [['MP', 'Melbourne', 'Prospecting'], ['MR', 'Melbourne', 'Retargeting'], ['SP', 'Sydney', 'Prospecting'], ['SR', 'Sydney', 'Retargeting']];
+const frSegOf = a => (a.geo === 'Melbourne' ? 'M' : a.geo === 'Sydney' ? 'S' : '?') + (/retarget/i.test(a.name) ? 'R' : 'P');
+const frSegRows = FR_SEGS.map(([k, city, type]) => {
+  const t = sumOf(frSets.filter(a => frSegOf(a) === k)), planned = frPh.reduce((s, p) => s + (p.seg[k] || 0), 0);
+  return { cells: ['<b>' + city + '</b><small>' + type + '</small>', $0(planned), pc(planned / FRP.budget), $2(t.spend), or(div(t.spend, frT.spend), pc, ''), n0(t.impressions), n0(t.linkClicks), n0(t.lpv), or(div(t.spend, t.lpv), $2, ''), n0(t.purchases), $0(t.value), or(div(t.value, t.spend), rx, '')] };
+});
+const frOther = frSets.filter(a => frSegOf(a).startsWith('?'));
+if (frOther.length) { const t = sumOf(frOther); frSegRows.push({ cells: ['<b>Other</b><small>' + esc(frOther.map(a => a.name).join(', ')) + '</small>', '', '', $2(t.spend), or(div(t.spend, frT.spend), pc, ''), n0(t.impressions), n0(t.linkClicks), n0(t.lpv), or(div(t.spend, t.lpv), $2, ''), n0(t.purchases), $0(t.value), or(div(t.value, t.spend), rx, '')] }); }
+const frSetTot = sumOf(frSets);
+frSegRows.push({ cls: 'total', cells: ['Total', $0(FRP.budget), '100.0%', $2(frSetTot.spend), frSetTot.spend ? '100.0%' : '', n0(frSetTot.impressions), n0(frSetTot.linkClicks), n0(frSetTot.lpv), or(div(frSetTot.spend, frSetTot.lpv), $2, ''), n0(frSetTot.purchases), $0(frSetTot.value), or(div(frSetTot.value, frSetTot.spend), rx, '')] });
+set('fr-split', table(['Audience', 'Planned', 'Planned share', 'Spend', 'Share of spend', 'Impr.', 'Link clicks', 'LPV', 'Cost per LPV', 'Orders', 'Value', 'ROAS'], frSegRows, { left: [0] }));
+set('fr-split-note', 'Season to date, from the ad set names. Planned is each audience’s lifetime budget across the four phases, so the shares only line up once the campaign ends: the launch phase has no retargeting. ' +
+  'Orders and value are every Ticketmaster purchase Meta attributes to these ads (7-day click, 1-day view). Meta can’t see how a buyer paid, so the PayPal share comes from AFF’s own sales reporting.');
 
 /* ---------- google ---------- */
 const gHead = ['Campaign', 'Status', 'Budget/day (US$)', 'Budget/day (A$)', 'Spend (A$)', 'Impr.', 'Clicks', 'CTR', 'CPC (A$)', 'Buy Ticket clicks', 'Purchases', 'Value (A$)', 'ROAS', 'Impr. share'];
@@ -832,6 +1003,7 @@ function mount(id, build, before) {
 mount('ch-budget', budgetBuild);
 mount('ch-meta', () => dailyBuild(mTY, mLY, META_M, state.metaMetric, state.metaRange), metaNote);
 mount('ch-google', () => dailyBuild(gTY, gLY, G_M, state.gMetric, state.gRange), gNote);
+mount('ch-fr', frBuild);
 const segMap = { budgetRange: 'ch-budget', metaMetric: 'ch-meta', metaRange: 'ch-meta', gMetric: 'ch-google', gRange: 'ch-google' };
 document.addEventListener('click', e => {
   const b = e.target.closest('.seg button'); if (!b) return;
@@ -839,10 +1011,11 @@ document.addEventListener('click', e => {
   b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
   b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
   if (renderers[segMap[seg]]) renderers[segMap[seg]]();
+  if (seg === 'adsGroup') renderAds();
 });
 
 /* ---------- year on year ---------- */
-set('yoy-sub', 'Running totals by days before the first runway night (1 Mar 2027 this season, 23 Feb 2026 last season). Day −' + daysTo + ' is today. Google dollars are in AUD.');
+set('yoy-sub', 'Running totals by days before the first runway night (1 Mar 2027 this season, 23 Feb 2026 last season). Day −' + daysTo + ' is today. Google dollars are in AUD.' + (FRK.size ? ' Meta includes Front Row with PayPal, since last season’s baseline is the whole account.' : ''));
 set('yoy-legend', '<span>' + swatch({ kind: 'line', color: '#202020' }) + '2027 season</span><span>' + swatch({ kind: 'line', color: '#8a8a8a', dash: true }) + '2026 season</span>');
 const K0 = -105, K1 = 5;
 function cumBuild(tyRows, lyRows, f, fmt, ax, label, integer) {
@@ -866,9 +1039,9 @@ function cumBuild(tyRows, lyRows, f, fmt, ax, label, integer) {
   };
 }
 const MULTI = [
-  { id: 'mm-mspend', label: 'Meta spend', ty: mTY, ly: mLY, f: 'spend', fmt: $0, ax: $ax, tyv: mT.spend, lyv: mLp.spend },
-  { id: 'mm-morders', label: 'Meta ticket orders', ty: mTY, ly: mLY, f: 'purch', fmt: n0, ax: nAx, int: true, tyv: mT.purch, lyv: mLp.purch, dir: 1 },
-  { id: 'mm-mvalue', label: 'Meta ticket value', ty: mTY, ly: mLY, f: 'value', fmt: $0, ax: $ax, tyv: mT.value, lyv: mLp.value, dir: 1 },
+  { id: 'mm-mspend', label: 'Meta spend', ty: mAll, ly: mLY, f: 'spend', fmt: $0, ax: $ax, tyv: mAllT.spend, lyv: mLp.spend },
+  { id: 'mm-morders', label: 'Meta ticket orders', ty: mAll, ly: mLY, f: 'purch', fmt: n0, ax: nAx, int: true, tyv: mAllT.purch, lyv: mLp.purch, dir: 1 },
+  { id: 'mm-mvalue', label: 'Meta ticket value', ty: mAll, ly: mLY, f: 'value', fmt: $0, ax: $ax, tyv: mAllT.value, lyv: mLp.value, dir: 1 },
   { id: 'mm-gspend', label: 'Google spend (A$)', ty: gTY, ly: gLY, f: 'cost', fmt: $0, ax: $ax, tyv: gT.cost, lyv: gLp.cost },
   { id: 'mm-gclicks', label: 'Google clicks', ty: gTY, ly: gLY, f: 'clicks', fmt: n0, ax: nAx, int: true, tyv: gT.clicks, lyv: gLp.clicks, dir: 1 },
   { id: 'mm-gbtc', label: 'Google Buy Ticket clicks', ty: gTY, ly: gLY, f: 'btc', fmt: n0, ax: nAx, tyv: gT.btc, lyv: gLp.btc, dir: 1 }
@@ -877,21 +1050,21 @@ set('multis', MULTI.map(mm => '<div><h3>' + mm.label + '</h3><div class="cmp">To
 MULTI.forEach(mm => mount(mm.id, () => cumBuild(mm.ty, mm.ly, mm.f, mm.fmt, mm.ax, mm.label, mm.int)));
 
 const kpis = [
-  { group: 'Meta' },
-  ['Spend', mT.spend, mLp.spend, mLf.spend, $0, 0],
-  ['Impressions', mT.impr, mLp.impr, mLf.impr, n0, 0],
+  { group: FRK.size ? 'Meta (Front Row included)' : 'Meta' },
+  ['Spend', mAllT.spend, mLp.spend, mLf.spend, $0, 0],
+  ['Impressions', mAllT.impr, mLp.impr, mLf.impr, n0, 0],
   ['Reach', A.metaTY.total.reach, null, A.metaLY.total.reach, n0, 0, 'Not pulled by day'],
   ['Frequency', A.metaTY.total.frequency, null, A.metaLY.total.frequency, v => nf(v, 2), 0, 'Not pulled by day'],
-  ['Link clicks', mT.link, mLp.link, mLf.link, n0, 1],
-  ['Link CTR', div(mT.link, mT.impr), div(mLp.link, mLp.impr), div(mLf.link, mLf.impr), pc, 1],
-  ['Cost per link click', div(mT.spend, mT.link), div(mLp.spend, mLp.link), div(mLf.spend, mLf.link), $2, -1],
-  ['Landing page views', mT.lpv, mLp.lpv, mLf.lpv, n0, 1],
+  ['Link clicks', mAllT.link, mLp.link, mLf.link, n0, 1],
+  ['Link CTR', div(mAllT.link, mAllT.impr), div(mLp.link, mLp.impr), div(mLf.link, mLf.impr), pc, 1],
+  ['Cost per link click', div(mAllT.spend, mAllT.link), div(mLp.spend, mLp.link), div(mLf.spend, mLf.link), $2, -1],
+  ['Landing page views', mAllT.lpv, mLp.lpv, mLf.lpv, n0, 1],
   ['Instant form leads', mT.leads, null, null, n0, 1, 'No lead gen'],
   ['Cost per lead', cplTY, null, null, $2, -1, 'No lead gen'],
-  ['Ticket orders', mT.purch, mLp.purch, mLf.purch, n0, 1],
-  ['Ticket value', mT.value, mLp.value, mLf.value, $0, 1],
-  ['ROAS', div(mT.value, mT.spend), div(mLp.value, mLp.spend), div(mLf.value, mLf.spend), rx, 1],
-  ['Cost per order', div(mT.spend, mT.purch), div(mLp.spend, mLp.purch), div(mLf.spend, mLf.purch), $2, -1],
+  ['Ticket orders', mAllT.purch, mLp.purch, mLf.purch, n0, 1],
+  ['Ticket value', mAllT.value, mLp.value, mLf.value, $0, 1],
+  ['ROAS', div(mAllT.value, mAllT.spend), div(mLp.value, mLp.spend), div(mLf.value, mLf.spend), rx, 1],
+  ['Cost per order', div(mAllT.spend, mAllT.purch), div(mLp.spend, mLp.purch), div(mLf.spend, mLf.purch), $2, -1],
   { group: 'Google (A$)' },
   ['Spend', gT.cost, gLp.cost, gLf.cost, $0, 0],
   ['Impressions', gT.impr, gLp.impr, gLf.impr, n0, 0],
@@ -908,7 +1081,7 @@ set('kpi-table', table(['Metric', 'This season to ' + dd(today), 'Last season to
 set('roas-table', table(['#', 'Phase', 'Dates', 'Last season window', 'Last season ROAS', 'This season spend', 'This season value', 'This season ROAS', 'Status'],
   mainPh.map(p => {
     const st = today > p.b ? 'Done' : today >= p.a ? 'Live' : 'Upcoming';
-    const sp = phAct[p.n] || 0, val = phVal[p.n] || 0;
+    const ph = agg(mAll, r => r.d >= p.a && r.d <= p.b && r.d <= today), sp = ph.spend, val = ph.value;
     const r = st === 'Upcoming' ? null : div(val, sp);
     let verdict = '';
     if (p.b < onSale && val === 0) verdict = status('neutral', 'Pre-sale');
@@ -949,6 +1122,8 @@ const notes = [
   '<b>Alignment.</b> Seasons line up by days before the first Premium Runway night: Mon 1 Mar 2027 and Mon 23 Feb 2026, ' + OFF + ' days apart, so weekdays match. "Same point" means up to and including ' + ddy(lyToday) + ' last season.',
   '<b>Purchases and orders.</b> Meta purchases are Ticketmaster order events on the default 7-day click, 1-day view window. One order can hold several tickets, so these are orders, not seats. Platform numbers will differ from Ticketmaster’s own sales and from GA4.',
   '<b>Leads.</b> Meta instant form submissions. Cost per lead uses lead gen campaign spend only.',
+  '<b>Front Row with PayPal.</b> A separate ' + $0(FRP.budget) + ' campaign with its own plan, from the paid social brief. It’s left out of the Budget and Meta sections and the ' + $0(budget) + ' ticketing plan, and included in the Overview and Year on year. Its orders are every Ticketmaster purchase Meta attributes to its ads, whatever the payment method.',
+  '<b>Victoria and interstate.</b> Meta doesn’t report website purchases by location, so state figures come from ad sets that target one location. Ad sets that cover every location can’t be split.',
   '<b>Google.</b> Reports in US dollars on Perth time. Converted to AUD at ' + C.fxAudUsd + ' (' + esc(C.fxSource) + '), one fixed rate for both seasons. Last season’s conversions were Buy Ticket clicks (GA4), so there’s no purchase comparison until the Ticket Purchase (Ticketmaster) action records sales.',
   '<b>Plan.</b> PAFF 2027 Digital Advertising Plan (revised v3). Daily rates were read off the deck’s chart where the table gives a range, and each phase adds up to the table’s total. The ' + $0(C.afbeMetaBudget) + ' AFBE Meta budget sits outside the ' + $0(budget) + ' ticketing plan. TikTok and LinkedIn aren’t in this dashboard.',
   '<b>Freshness.</b> Data to ' + ddy(today) + (A.meta.partialDay ? ', which was still in progress at the last update, so today’s figures are partial.' : '.') + ' The numbers update at 7am and 1pm Melbourne time, and when someone presses Refresh data (at most once every 30 minutes). Platform figures can still move for a few days as late conversions come in.'
