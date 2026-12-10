@@ -165,32 +165,27 @@ details.tbl .tw{max-height:320px;overflow:auto;margin-top:8px}
 #tt .r b{font-weight:800}
 
 /* timeline */
-.track-wrap{overflow-x:auto;padding-bottom:6px}
-.track{position:relative;min-width:980px;height:184px}
-.win{position:absolute;top:0;height:24px;background:repeating-linear-gradient(135deg,#e7e7e7 0 5px,#fff 5px 9px);border:1px solid var(--ink);font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:5px 6px;white-space:nowrap;overflow:hidden}
-.phs{position:absolute;top:34px;left:0;right:0;height:96px}
-.ph{position:absolute;top:0;bottom:0;border:1px solid var(--ink);margin-left:-1px;padding:8px;overflow:hidden;background:#fff}
-.ph.done{background:var(--grey);color:var(--ink-2)}
-.ph.live{background:var(--ink);color:#fff}
-.ph b{display:block;font-size:22px;font-weight:900;line-height:1}
-.ph span{display:block;font-size:11px;font-weight:800;text-transform:uppercase;line-height:1.12;margin-top:4px}
-.ph em{display:block;font-style:normal;font-size:11px;margin-top:4px;opacity:.85}
-.today-mk{position:absolute;top:0;height:34px;width:0;border-left:2px solid var(--ink)}
-.today-mk span{position:absolute;top:0;left:-2px;background:var(--ink);color:#fff;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:5px 6px;white-space:nowrap;line-height:1.2}
-.ph .prog{position:absolute;left:0;bottom:0;height:5px;background:#fff}
-.ph .prog::after{content:"";position:absolute;right:-1px;top:-3px;width:2px;height:8px;background:#fff}
-.kd-mk{position:absolute;top:132px;width:0;height:8px;border-left:1px solid var(--ink)}
-.kd-mk i{position:absolute;top:9px;left:0;transform:translateX(-50%);font-style:normal;font-size:10px;font-weight:800}
-.mo{position:absolute;top:162px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;border-left:1px solid var(--ink-3);padding-left:5px;height:18px;line-height:18px}
-.kds{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:1px;background:var(--ink);border:1px solid var(--ink);margin-top:18px}
-@media (max-width:1000px){.kds{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media (max-width:560px){.kds{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.kd{background:#fff;padding:12px}
-.kd.past{background:var(--grey-2);color:var(--ink-3)}
-.kd .n{font-size:10px;font-weight:800}
-.kd .d{font-weight:900;font-size:18px;text-transform:uppercase;line-height:1;margin:4px 0}
-.kd .t{font-size:13px;font-weight:700}
-.kd .r{font-size:11.5px;color:var(--ink-2);margin-top:4px}
+.tl-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:860px){.tl-top{grid-template-columns:minmax(0,1fr)}}
+.tl-now{background:var(--ink);color:#fff;padding:22px}
+.tl-now .k{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#cfcfcf}
+.tl-now .nm{font-size:clamp(24px,3vw,32px);font-weight:900;text-transform:uppercase;line-height:1;letter-spacing:-.01em;margin:8px 0 6px}
+.tl-now .dt{font-size:14px}
+.tl-bar{position:relative;height:6px;background:#555;margin:18px 0 6px}
+.tl-bar i{position:absolute;left:0;top:0;bottom:0;background:#fff}
+.tl-bar-l{display:flex;justify-content:space-between;font-size:11.5px;color:#cfcfcf}
+.tl-stats{display:flex;flex-wrap:wrap;gap:14px 34px;margin-top:20px;border-top:1px solid #555;padding-top:16px}
+.tl-stats b{display:block;font-size:22px;font-weight:900;line-height:1.1}
+.tl-stats span{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#cfcfcf}
+.tl-now .tl-also{font-size:12.5px;color:#cfcfcf;margin:14px 0 0}
+.kdl .r{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:14px;padding:11px 0;border-bottom:1px solid var(--grey);align-items:baseline}
+.kdl .r:first-child{border-top:1px solid var(--ink)}
+.kdl .d{font-weight:900;text-transform:uppercase;font-size:16px;line-height:1}
+.kdl .t{font-size:14px;font-weight:700}
+.kdl .w{font-size:12px;color:var(--ink-2);white-space:nowrap}
+.kdl .r.past{color:var(--ink-3)}
+.kdl .r.past .t{font-weight:400}
+.kdl .r.past .w{color:var(--ink-3)}
 .nx{display:grid;grid-template-columns:124px 1fr auto;gap:18px;padding:14px 0;border-bottom:1px solid var(--grey);align-items:start}
 .nx:first-child{border-top:1px solid var(--ink)}
 .nx .d{font-weight:900;text-transform:uppercase;font-size:22px;line-height:.95;letter-spacing:-.01em}
@@ -381,9 +376,16 @@ button.refresh:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
   </div></section>
 
   <section class="sec" id="timeline"><div class="wrap">
-    <div class="sec-head"><h2>Timeline</h2><p class="sec-sub">The plan's seven phases from 1 Dec to 6 Mar, with the content plan's go-live dates.</p></div>
-    <div class="track-wrap"><div class="track" id="track"></div></div>
-    <div class="kds" id="kds"></div>
+    <div class="sec-head"><h2>Timeline</h2><p class="sec-sub">Where the campaign is today, the key dates, and the seven phases from 1 Dec to 6 Mar.</p></div>
+    <div class="tl-top">
+      <div id="tl-now"></div>
+      <div><h3>Key dates</h3><div class="kdl" id="kdl"></div></div>
+    </div>
+    <div class="block">
+      <h3>All phases</h3>
+      <div class="tw" id="tl-phases"></div>
+      <p class="note" id="tl-note"></p>
+    </div>
     <div class="block">
       <h3>Premium runway week</h3>
       <div class="rw" id="runways"></div>
@@ -1091,19 +1093,41 @@ set('roas-table', table(['#', 'Phase', 'Dates', 'Last season window', 'Last seas
   }), { left: [0, 1, 2, 3, 8] }));
 
 /* ---------- timeline ---------- */
-const span = eTY - sTY + 1, px = d => ((d - sTY) / span * 100);
-let tr = '';
-A.timeline.windows.forEach(w => { const a = Math.max(sTY, dn(w.from)), b = Math.min(eTY, dn(w.to)); tr += '<div class="win" style="left:' + px(a) + '%;width:' + ((b - a + 1) / span * 100) + '%" title="' + esc(w.label + ', ' + dShort(dn(w.from)) + ' to ' + dShort(dn(w.to))) + '">' + esc(w.label) + '</div>'; });
-tr += '<div class="phs">' + mainPh.map(p => {
-  const st = today > p.b ? 'done' : today >= p.a ? 'live' : '';
-  return '<div class="ph ' + st + '" style="left:' + px(p.a) + '%;width:' + ((p.b - p.a + 1) / span * 100) + '%" title="' + esc('Phase ' + p.n + ': ' + p.name + ', ' + dShort(p.a) + ' to ' + dShort(p.b) + ', ' + $0(p.total)) + '"><b>' + p.n + '</b><span>' + esc(p.name) + '</span><em>' + dShort(p.a) + ' to ' + dShort(p.b) + ' &middot; ' + $0(p.total) + '</em>' +
-    (st === 'live' ? '<div class="prog" style="width:' + ((today - p.a + 0.5) / (p.b - p.a + 1) * 100) + '%"></div>' : '') + '</div>';
-}).join('') + '</div>';
-A.timeline.keyDates.forEach((k, i) => { tr += '<div class="kd-mk" style="left:' + (px(dn(k.date)) + 0.5 / span * 100) + '%"><i>' + (i + 1) + '</i></div>'; });
-for (let d = sTY; d <= eTY; d++) { if (dt(d).getUTCDate() === 1) tr += '<div class="mo" style="left:' + px(d) + '%">' + MON[dt(d).getUTCMonth()] + ' ' + dt(d).getUTCFullYear() + '</div>'; }
-if (today >= sTY && today <= eTY) tr += '<div class="today-mk" style="z-index:2;left:' + (px(today) + 0.5 / span * 100) + '%"><span' + (px(today) > 85 ? ' style="left:auto;right:0"' : '') + '>Today ' + dd(today) + '</span></div>';
-set('track', tr);
-set('kds', A.timeline.keyDates.map((k, i) => { const d = dn(k.date); return '<div class="kd' + (d < today ? ' past' : '') + '"><div class="n">' + (i + 1) + '</div><div class="d">' + dShort(d) + '</div><div class="t">' + esc(k.label) + '</div><div class="r">' + WD[wday(d)] + ' &middot; ' + inDays(d) + '</div></div>'; }).join(''));
+const tlCur = mainPh.find(p => today >= p.a && today <= p.b);
+const tlNext = mainPh.find(p => p.a > today);
+const tlWins = d => A.timeline.windows.filter(w => d >= dn(w.from) && d <= dn(w.to)).map(w => w.label);
+let tlNowHtml;
+if (tlCur) {
+  const len = tlCur.b - tlCur.a + 1, day = today - tlCur.a + 1, left = tlCur.b - today;
+  const sp = phAct[tlCur.n] || 0, ws = tlWins(today);
+  tlNowHtml = '<div class="tl-now"><div class="k">Now &middot; phase ' + tlCur.n + ' of ' + mainPh.length + '</div>' +
+    '<div class="nm">' + esc(tlCur.name) + '</div>' +
+    '<div class="dt">' + dWk(tlCur.a) + ' to ' + dWk(tlCur.b) + '</div>' +
+    '<div class="tl-bar"><i style="width:' + (day / len * 100) + '%"></i></div>' +
+    '<div class="tl-bar-l"><span>Day ' + day + ' of ' + len + '</span><span>' + (left === 0 ? 'Last day' : left + (left === 1 ? ' day' : ' days') + ' left') + '</span></div>' +
+    '<div class="tl-stats"><div><b>' + $0(tlCur.total) + '</b><span>Phase budget</span></div><div><b>' + $0(sp) + '</b><span>Spent so far</span></div>' +
+    (tlNext ? '<div><b>' + dShort(tlNext.a) + '</b><span>Next: ' + esc(tlNext.name) + '</span></div>' : '') + '</div>' +
+    (ws.length ? '<p class="tl-also">Also running: ' + esc(ws.join(', ')) + '.</p>' : '') +
+    '<p class="tl-also">Spent so far is Meta spend in this phase, to today. The always-on lead gen and Front Row are counted separately.</p></div>';
+} else if (tlNext) {
+  tlNowHtml = '<div class="tl-now"><div class="k">Up next &middot; phase ' + tlNext.n + ' of ' + mainPh.length + '</div><div class="nm">' + esc(tlNext.name) + '</div><div class="dt">Starts ' + dWk(tlNext.a) + ' &middot; ' + inDays(tlNext.a) + '</div>' +
+    '<div class="tl-stats"><div><b>' + $0(tlNext.total) + '</b><span>Phase budget</span></div></div></div>';
+} else {
+  tlNowHtml = '<div class="tl-now"><div class="k">Season wrapped</div><div class="nm">All phases done</div><div class="dt">The last phase ended ' + dWk(mainPh[mainPh.length - 1].b) + '.</div></div>';
+}
+set('tl-now', tlNowHtml);
+const tlNextKd = A.timeline.keyDates.find(k => dn(k.date) > today);
+set('kdl', A.timeline.keyDates.map(k => {
+  const d = dn(k.date), past = d < today;
+  const tag = tlNextKd && k === tlNextKd ? ' <span class="pill">Next</span>' : '';
+  return '<div class="r' + (past ? ' past' : '') + '"><div class="d">' + dShort(d) + '</div><div class="t">' + esc(k.label) + tag + '</div><div class="w">' + WD[wday(d)] + ' &middot; ' + inDays(d) + '</div></div>';
+}).join(''));
+set('tl-phases', table(['#', 'Phase', 'Dates', 'Budget', 'Status'], mainPh.map(p => {
+  const st = today > p.b ? 'Done' : today >= p.a ? 'Now' : 'Upcoming';
+  return { cls: st === 'Now' ? 'live' : (st === 'Done' ? 'dim' : ''), cells: ['<b>' + p.n + '</b>', esc(p.name), dShort(p.a) + ' to ' + dShort(p.b), $0(p.total),
+    st === 'Now' ? status('good', 'Now') : (st === 'Done' ? status('neutral', 'Done') : 'Upcoming')] };
+}), { left: [0, 1, 2, 4] }));
+set('tl-note', A.timeline.windows.map(w => w.label + ' runs ' + dShort(dn(w.from)) + ' to ' + dShort(dn(w.to))).join('; ') + '. Spend against each phase is in the Budget section.');
 function nxStatus(s) {
   if (/^(assets not in|waiting)/i.test(s)) return status('warning', s);
   if (/^(built|assets in)/i.test(s)) return status('good', s);
