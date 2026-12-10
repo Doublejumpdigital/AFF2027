@@ -673,7 +673,7 @@ const gMtd = agg(gTY, r => r.d >= mStart && r.d <= today).costUSD;
 const gBudgetsUSD = C.googleCampaigns.reduce((t, c) => t + (c.budgetUSD || 0), 0);
 set('grant', '<h3>Google Grant, ' + MON[dt(today).getUTCMonth()] + ' to date</h3><div class="t-val">US$' + nf(gMtd, 2) + '</div><div class="t-sub">of US$' + nf(C.grantMonthlyCapUSD) + ' a month (about ' + $0(C.grantMonthlyCapUSD * fx) + ')</div>' +
   meter(gMtd, C.grantMonthlyCapUSD, null) + '<div class="meter-key"><span>Daily cap US$' + C.grantDailyCapUSD + '</span><span>' +
-  (gT.costUSD > 0 ? status('good', 'Spending') : status('neutral', 'No spend yet')) + '</span></div>' +
+  (gT.costUSD > 0 ? status('good', 'Spending') : C.googleCampaigns.some(c => c.status === 'Enabled') ? status('good', 'Live, no spend yet') : status('neutral', 'No spend yet')) + '</span></div>' +
   '<p class="note">The six PAFF_ campaigns carry US$' + nf(gBudgetsUSD, 2) + ' a day in budgets between them, above the Grant’s US$' + C.grantDailyCapUSD + ' daily cap. Google limits spend to the cap, so read the budgets as a ceiling.</p>');
 
 /* ---------- meta ---------- */
@@ -871,7 +871,8 @@ function gCells(t, is) {
 const gRows = C.googleCampaigns.map(c => {
   const t = agg(gTY, r => r.k === c.key && r.d <= today);
   const is = ((A.googleTY.campaignTotals || {})[c.key] || {}).impressionShare;
-  const st = t.costUSD > 0 && agg(gTY, r => r.k === c.key && r.d >= today - 1).costUSD > 0 ? status('good', 'Spending') : status('neutral', c.status);
+  const st = t.costUSD > 0 && agg(gTY, r => r.k === c.key && r.d >= today - 1).costUSD > 0 ? status('good', 'Spending')
+    : c.status === 'Enabled' ? status('good', t.costUSD > 0 ? 'Live' : 'Live, no spend yet') : status('neutral', c.status);
   return { cells: ['<b>' + esc(c.name) + '</b>', st, nf(c.budgetUSD, 2), nf(c.budgetUSD * fx, 2)].concat(gCells(t, is)) };
 });
 gRows.push({ cls: 'total', cells: ['Total', '', nf(gBudgetsUSD, 2), nf(gBudgetsUSD * fx, 2)].concat(gCells(gT, null)) });
